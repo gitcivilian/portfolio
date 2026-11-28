@@ -111,9 +111,8 @@ def export(study):
                 frame = poses[name] @ scene.transform(local[:3], local[3:])
                 world = points @ frame[:3, :3].T + frame[:3, 3]
                 color = finish(visual.findtext('material/diffuse'), body)
-                head = body and uri.lower().endswith('/head_link.stl')
                 rotor = group - 2 if name.startswith(('hybrid_blade_', 'hybrid_carrier_')) else -1
-                groups[group, color, nodes.get(name, -1), head, rotor].append((world[:, axis], triangles))
+                groups[group, color, nodes[name], rotor].append((world[:, axis], triangles))
 
     all_points = np.concatenate([p for batches in groups.values() for p,_ in batches])
     lo, hi = all_points.min(axis=0), all_points.max(axis=0)
@@ -121,7 +120,7 @@ def export(study):
     offsets = [(0, 0, 150), (0, 20, -140), (135, 75, 30), (-135, 75, 30),
                (150, -90, -80), (-150, -90, -80)]
     parts = []
-    for (group, color, node, head, rotor), batches in sorted(groups.items()):
+    for (group, color, node, rotor), batches in sorted(groups.items()):
         lookup, vertices, faces = {}, [], []
         for points, triangles in batches:
             ids = []
@@ -136,11 +135,7 @@ def export(study):
                 if len(set(indices)) == 3:
                     faces.extend(indices)
         if faces:
-            part = dict(group=group, color=color, offset=offsets[group], v=vertices, f=faces)
-            if node != -1: part['node'] = node
-            if head:
-                head_points = np.array(vertices).reshape(-1,3)
-                part['head'] = np.rint([head_points[:,0].mean(), head_points[:,1].min(), head_points[:,2].mean()]).astype(int).tolist()
+            part = dict(group=group, color=color, offset=offsets[group], v=vertices, f=faces, node=node)
             if rotor != -1: part['rotor'] = rotor
             parts.append(part)
 

@@ -38,7 +38,6 @@
 .bench-flight button[aria-disabled="true"] { opacity: .47; cursor: default; }
 .flight-steer { flex-basis: 100%; }
 #flight-status { color: var(--muted); font-size: 13px; min-height: 2.9em; max-width: 37ch; margin-block: 8px; }
-#flight-audio:not([hidden]) { display: flex; align-items: center; gap: 7px; margin-top: 9px; color: var(--muted); font-size: 12px; }
 .bench-figure:has(#bench-explode[aria-pressed="true"]) #bench-canvas:not(.is-orbiting) { cursor: pointer; }
 .project .project-open { transition: translate .2s ease, background-color .2s ease; }
 .project:hover .project-open, .project:focus-visible .project-open { translate: 2px -2px; background-color: #f4cfaa; }

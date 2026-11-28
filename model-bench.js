@@ -8,7 +8,7 @@
   const explode = document.getElementById('bench-explode');
   const parts = document.getElementById('bench-parts');
   const description = document.getElementById('bench-description');
-  const meshSource = new URL('bench-meshes.js?v=4', document.currentScript?.src || document.baseURI).href;
+  const meshSource = new URL('bench-meshes.js?v=5', document.currentScript?.src || document.baseURI).href;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const assembledDescription = description.textContent;
   const view = [-.56, .32];
@@ -28,7 +28,7 @@
     frame = null;
     if (!mesh || canvas.hidden) return;
     if (flight && inView && !document.hidden && flight.advance(timestamp)) paint();
-    const { pose, lift, x: drift, rotor, nod } = flight?.state || { pose: 20, lift: 0, x: 0, rotor: 0, nod: 0 };
+    const { pose, lift, x: drift, rotor } = flight?.state || { pose: 20, lift: 0, x: 0, rotor: 0 };
     const sample = pose * 5;
     const lo = Math.floor(sample), mix = sample - lo;
     const matrices = lo === 100 ? null : animationFrames?.map(node =>
@@ -55,25 +55,19 @@
     }
     const [cy, sy, cx, sx] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
     const faces = [];
-    mesh.forEach(({ v, f, palette, offset, group, node, head, rotor: station }) => {
+    mesh.forEach(({ v, f, palette, offset, group, node, rotor: station }) => {
       const points = [];
       const dim = Number(active !== -1 && group !== active);
       const m = matrices?.[node];
       const hub = rotor && hubs?.[station];
       const spinCos = hub ? Math.cos(rotor) : 1;
       const spinSin = hub ? Math.sin(rotor) * (station === 0 || station === 3 ? 1 : -1) : 0;
-      const nodCos = head && nod ? Math.cos(nod) : 1, nodSin = head && nod ? Math.sin(nod) : 0;
       for (let i = 0; i < v.length; i += 3) {
         let x = v[i], y = v[i + 1], z = v[i + 2];
         if (hub) {
           const a = x - hub[0], b = z - hub[2];
           x = hub[0] + a * spinCos + b * spinSin;
           z = hub[2] + b * spinCos - a * spinSin;
-        }
-        if (nodSin) {
-          const a = y - head[1], b = z - head[2];
-          y = head[1] + a * nodCos - b * nodSin;
-          z = head[2] + a * nodSin + b * nodCos;
         }
         if (m) {
           const px = m[0] * x + m[1] * y + m[2] * z + m[3];

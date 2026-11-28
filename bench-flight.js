@@ -4,21 +4,16 @@
   const status = document.getElementById('flight-status');
   const auto = document.getElementById('flight-auto');
   const manual = document.getElementById('flight-manual');
-  const voice = document.getElementById('flight-voice');
   const modes = [...bench.querySelectorAll('[data-flight-mode]')];
   const controls = [...bench.querySelectorAll('[data-flight]')];
-  const line = 'Hi! These four legs help me walk. Watch what happens when they become rotors.';
-  const ready = { pose: 20, lift: 0, x: 0, rotor: 0, nod: 0 };
+  const ready = { pose: 20, lift: 0, x: 0, rotor: 0 };
   const ease = x => x * x * (3 - 2 * x);
   const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 
   window.BenchFlight = function createFlight({ paint, assemble, reduced }) {
-    const speech = window.speechSynthesis;
-    let utterance, mode = 'auto', stage = 'ready', queue = [], current = null;
+    let mode = 'auto', stage = 'ready', queue = [], current = null;
     let state = { ...ready }, previousTime, rotor = 0, demo = false;
     let goal = { x: 0, lift: 0 };
-    const canSpeak = Boolean(speech && window.SpeechSynthesisUtterance);
-    document.getElementById('flight-audio').hidden = !canSpeak;
     bench.hidden = false;
 
     function announce(next, text) {
@@ -30,24 +25,13 @@
       const grounded = !current && stage !== 'air';
       for (const button of controls) {
         const action = button.dataset.flight;
-        const enabled = action === 'play' || action === 'stop' || (grounded && ['talk', 'walk', 'takeoff'].includes(action))
+        const enabled = action === 'play' || action === 'stop' || (grounded && ['walk', 'takeoff'].includes(action))
           || (stage === 'air' && ['left', 'right', 'rise', 'lower', 'land'].includes(action));
         button.setAttribute('aria-disabled', String(!enabled));
         if (action === 'play') button.textContent = demo ? 'Stop demo' : stage === 'done' ? 'Replay demo' : 'Play demo';
       }
     }
-    function cancelVoice() {
-      if (utterance) speech.cancel();
-      utterance = null;
-    }
-    function speak() {
-      if (!canSpeak || !voice.checked) return;
-      cancelVoice();
-      utterance = new SpeechSynthesisUtterance(line);
-      speech.speak(utterance);
-    }
     function reset() {
-      cancelVoice();
       current = null;
       demo = false;
       queue = [];
@@ -60,7 +44,6 @@
     }
 
     const steps = {
-      talk: () => ['talk', `“${line}”`, 4400, { pose: 0 }],
       deploy: () => ['deploy', 'Unfolding the four backpack legs.', 2600, { pose: 6 }],
       walk: () => ['walk', 'Walking on the four articulated backpack legs.', 5000, { pose: 15 }],
       convert: () => ['convert', 'Turning the legs into four rotor stations.', 2600, { pose: 20 }],
@@ -85,7 +68,6 @@
       const [name, message, duration, target] = steps[cue]();
       current = { name, duration, elapsed: 0, from: { ...state }, to: { ...state, ...target } };
       announce(name, message);
-      if (name === 'talk') speak();
     }
     function begin(cues) {
       assemble();
@@ -107,7 +89,6 @@
         const progress = name === 'walk' ? sample : ease(sample);
         for (const key of ['pose', 'lift', 'x']) state[key] = from[key] + (to[key] - from[key]) * progress;
         if (name === 'fly') state.x = 122 * Math.sin(sample * Math.PI * 2);
-        state.nod = name === 'talk' && !simple ? .11 * Math.sin(elapsed * .012) * Math.sin(t * Math.PI) : 0;
         if (t === 1) next();
       } else {
         for (const key of ['lift', 'x']) {
@@ -128,11 +109,9 @@
       auto.hidden = mode !== 'auto';
       manual.hidden = mode !== 'manual';
       if (mode === 'manual' && demo) {
-        cancelVoice();
         demo = false;
         current = null;
         queue = [];
-        state.nod = 0;
         if (state.lift > 0) {
           goal = { x: state.x, lift: Math.max(40, state.lift) };
           announce('air', 'Manual control. Use the movement controls or land.');
@@ -150,10 +129,7 @@
       if (action === 'play') {
         demo = true;
         state = { ...ready, pose: 0 };
-        begin(['talk', 'deploy', 'walk', 'convert', 'rise', 'fly', 'land', 'settle']);
-      } else if (action === 'talk') {
-        state.pose = 0;
-        begin(['talk']);
+        begin(['deploy', 'walk', 'convert', 'rise', 'fly', 'land', 'settle']);
       } else if (action === 'walk') begin(['deploy', 'walk']);
       else if (action === 'takeoff') begin([...(state.pose < 6 ? ['deploy'] : []), 'convert', 'rise']);
       else if (action === 'land') begin(['land', 'settle']);
@@ -164,7 +140,6 @@
         paint();
       }
     });
-    voice.addEventListener('change', () => { if (!voice.checked) cancelVoice(); });
     refresh();
     return { advance, reset, get state() { return state; } };
   };

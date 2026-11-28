@@ -20,7 +20,7 @@ function setup(t, reduced = false) {
   return { flight, click, mode, status, step, advance, paints: () => paints };
 }
 
-test('auto takes the robot through talking, four-leg walking, conversion, flight and landing', t => {
+test('auto takes the robot through four-leg walking, conversion, flight and landing', t => {
   const { flight, click, status, step, paints } = setup(t);
   assert.equal(paints(), 0);
   assert.equal(step(), false);
@@ -33,7 +33,7 @@ test('auto takes the robot through talking, four-leg walking, conversion, flight
     if (flight.state.lift > 0 && flight.state.rotor) turning = true;
   }
   assert.deepEqual([...seen].map(message => message.split(' ')[0]),
-    ['“Hi!', 'Unfolding', 'Walking', 'Turning', 'Spinning', 'Flying', 'Descending', 'Returning']);
+    ['Unfolding', 'Walking', 'Turning', 'Spinning', 'Flying', 'Descending', 'Returning']);
   assert.ok(highest > 100 && turning);
   assert.match(status(), /back in walking mode/);
   assert.equal(flight.state.lift, 0);
@@ -65,10 +65,16 @@ test('manual commands walk and fly; steering is bounded and landing disables it'
   assert.match(status(), /^On the ground/);
 });
 
+test('the robot bench has no narration controls', t => {
+  const dom = new JSDOM(read('index.html'));
+  t.after(() => dom.window.close());
+  assert.equal(dom.window.document.querySelector('#bench-flight input, [data-flight="talk"]'), null);
+});
+
 test('manual can take over while the automatic demonstration is in the air', t => {
   const { flight, click, mode, status, advance } = setup(t);
   click('play');
-  advance(16500);
+  advance(12100);
   assert.ok(flight.state.lift > 0);
   mode('manual');
   assert.match(status(), /Manual control/);

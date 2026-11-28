@@ -29,6 +29,16 @@
 .bench-parts { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 6px; }
 .bench-parts button { color: var(--muted); background: transparent; border: 1px solid var(--quiet-rule); border-radius: 3px; padding: 4px 8px; min-height: 34px; font: 11px/1.4 var(--mono); }
 .bench-parts button:hover, .bench-parts button[aria-pressed="true"] { border-color: var(--editorial-accent); color: var(--cream); }
+.bench-flight[hidden], .bench-flight [hidden] { display: none; }
+.bench-flight { margin-block: 12px 6px; }
+.bench-modes, .flight-actions, .flight-steer { display: flex; flex-wrap: wrap; gap: 5px; }
+.bench-flight button { min-height: 38px; padding: 5px 10px; border: 1px solid var(--quiet-rule); border-radius: 4px; background: transparent; color: var(--cream); font-size: 13px; }
+.bench-modes button[aria-pressed="true"], .flight-actions button[data-flight="play"] { background: var(--leaf); border-color: var(--leaf); color: #17221d; font-weight: 700; }
+.bench-flight button:hover:not([aria-disabled="true"]):not([aria-pressed="true"]) { border-color: var(--cream); }
+.bench-flight button[aria-disabled="true"] { opacity: .47; cursor: default; }
+.flight-steer { flex-basis: 100%; }
+#flight-status { color: var(--muted); font-size: 13px; min-height: 2.9em; max-width: 37ch; margin-block: 8px; }
+#flight-audio:not([hidden]) { display: flex; align-items: center; gap: 7px; margin-top: 9px; color: var(--muted); font-size: 12px; }
 .bench-figure:has(#bench-explode[aria-pressed="true"]) #bench-canvas:not(.is-orbiting) { cursor: pointer; }
 .project .project-open { transition: translate .2s ease, background-color .2s ease; }
 .project:hover .project-open, .project:focus-visible .project-open { translate: 2px -2px; background-color: #f4cfaa; }

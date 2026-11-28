@@ -9,7 +9,7 @@ Open `index.html` in a browser, or serve this directory with `python -m http.ser
 ## Make it personal
 
 - Biography, name, email, links, title, and page description are in `index.html`. The site already contains Dilukshan’s documented background and contact details.
-- Five selected projects: PhysioAI, a Verilog anomaly-detector experiment, a walking–flying robot concept, the Smart Adaptive Cabin proposal, and bike-sharing research. The searchable archive contains fifteen additional entries. All project descriptions, domains, and stages are in `projects.js`; interaction code is in `script.js`.
+- Four selected projects: PhysioAI, a Verilog anomaly-detector experiment, a walking–flying robot concept, and bike-sharing research. The searchable archive contains fifteen additional entries. All project descriptions, domains, and stages are in `projects.js`; interaction code is in `script.js`.
 - Edit colors and fonts in the variables at the top of `style.css`.
 
 The hero’s inline landscape is defined in `workshop-scene.js`, with direct object interaction and motion in `workshop-motion.js`. `daylight.css` applies the light-material palette over the structural styles in `style.css`. A gear/circuit/plant identity illustration lives in `builder-mark.svg`, and `patina.svg` supplies lightweight material wear. Google Fonts supplies Barlow Condensed, IBM Plex Mono, and Manrope; system fonts are used when offline. Project cards open native keyboard-accessible dialogs. The contact button opens the visitor’s email application.
@@ -20,7 +20,7 @@ Content uses a shared fluid page gutter and panel radius. Workshop pointer coord
 
 ## Story structure
 
-The sticky navigation follows four chapters: **How I think**, **What I build**, **What I’m learning**, and **What’s next**. The project archive belongs to the work chapter. The learning chapter connects independent builds, founding Smartan Innovations, and university/team leadership, followed by a chronological experience timeline. Small chapter links connect the work to the learning section and the timeline to the conversation. Anchor spacing measures the sticky header, and navigation reflects the current chapter, including archive/timeline deep links.
+The sticky navigation follows four chapters: **How I think**, **What I build**, **What I’m learning**, and **What’s next**. The project archive belongs to the work chapter. The learning chapter connects independent builds and university/team leadership, followed by a chronological experience timeline. Small chapter links connect the work to the learning section and the timeline to the conversation. Anchor spacing measures the sticky header, and navigation reflects the current chapter, including archive/timeline deep links.
 
 The learning chapter includes a visible longer-term direction based on the documented interests in practical intelligent devices, care systems, robotics, energy, space, and marine systems. It describes a direction to build toward, not a claim that the imagined technology in the scenery has been deployed.
 
@@ -36,7 +36,7 @@ Layering keeps the biography and navigation foremost: the header is above page c
 
 - **Notice / Decide / Make:** a small explorer connecting real projects across disciplines.
 - **Selected work:** use the previous and next buttons to center one card at a time. The counter follows scrolling and dragging in the pinned gallery. Simple scrolling shows the cards as a regular list or grid.
-- **On the bench:** a full view of the walking–flying robot in its deployed pose. Drag, swipe, or use the arrow keys to orbit. **Separate parts** lets visitors select components in the model or by their labels. Separation animates on request and snaps when reduced motion is enabled. The viewer loads geometry nearby, draws only when needed, and keeps a still preview if canvas is unavailable. The robot project dialog links to it.
+- **On the bench:** the full walking–flying robot. Auto narrates the concept, unfolds the four limbs, walks, converts the limbs to rotor stations, flies, and lands. Manual offers individual commands and in-flight movement. Speech is optional and uses the browser's speech synthesis. Drag, swipe, or use the arrow keys to orbit. **Separate parts** lets visitors inspect assemblies. The viewer loads geometry nearby, pauses offscreen, and keeps a still preview if canvas is unavailable.
 - **Archive search and filters:** match project names, ideas, technologies, domains, and stages. The initial eight entries can expand to all fifteen; searches show every match.
 - **Project details:** cards and archive rows show the project name and summary without repeated badge labels. Project status remains in the write-up, and implementation notes are under **How it works**. The originating collection determines previous/next navigation. Closing restores focus to the initiating control.
 - **Copy email:** uses the Clipboard API when available and selects the email text for manual copying otherwise.
@@ -59,6 +59,6 @@ Tests cover search/category combinations, archive expansion, empty states/reset,
 
 Project write-ups distinguish proposals, simulations, prototypes, and working implementations. Underlying project documents are not included in this repository. The c302 entry is a learning exploration and credits the OpenWorm contributors.
 
-The bench shows the full hybrid assembly from Dilukshan's `g1_concept` Gazebo study: the G1 body, backpack frame, four deployable limbs, and rotor stations. The base body uses the [Unitree G1 description](https://github.com/unitreerobotics/unitree_ros/tree/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_description) under the [BSD 3-Clause license](UNITREE-LICENSE.txt). `bench-meshes.js` contains normalized, simplified display geometry, not engineering CAD. Separation is illustrative, not a physical simulation. `robot-preview.png` is a still from the viewer.
+The bench shows the full hybrid assembly from Dilukshan's `g1_concept` Gazebo study: the G1 body, backpack frame, four deployable limbs, and rotor stations. The base body uses the [Unitree G1 description](https://github.com/unitreerobotics/unitree_ros/tree/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_description) under the [BSD 3-Clause license](UNITREE-LICENSE.txt). `bench-meshes.js` contains normalized, simplified display geometry and sampled ground/transform poses, not engineering CAD. In-browser flying and separation are visual demonstrations, not physical simulations or robot control software. `robot-preview.png` is the deployed assembly still.
 
 To refresh the mesh with access to the source study, run `python tools/export-robot-preview.py /path/to/g1_concept` in a Linux or WSL environment with NumPy, `fast-simplification`, and the study's Unitree description (`G1_MODEL_DIR`).

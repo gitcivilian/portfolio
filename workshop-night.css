@@ -57,7 +57,7 @@ h1 em, h2 em { color: var(--leaf); }
 .project { background: linear-gradient(155deg,#2d3d32,#18231d 66%); border: 1px solid #9b8165; border-bottom-color: #615042; box-shadow: 0 20px 38px #070b099a, inset 0 1px #f3d1a336; }
 .project:hover { border-color: var(--copper); }.project::before, .project::after { color: #c59a73; }
 .project-image { border-color: #74806a; background: radial-gradient(ellipse at 63% 42%, var(--cover-light, #466148), #17281f 78%); box-shadow: inset 0 0 18px #040c09a8; }
-.project-solar, .project-cabin { --cover-light: #644c33; }.project-notes { --cover-light: #3d615b; }
+.project-solar { --cover-light: #644c33; }.project-notes { --cover-light: #3d615b; }
 .project-image::before { background-image: linear-gradient(90deg,#e5dcb01a 1px,transparent 1px),linear-gradient(#e5dcb01a 1px,transparent 1px); mask-image: radial-gradient(ellipse,#000,transparent 86%); }
 .image-label, .illustrated-cover>span { color: #f4e5cf; }.illustrated-cover>span em { color: #d0dda9; }
 .illustrated-cover svg { filter: drop-shadow(2px 5px 3px #0b160cab); }

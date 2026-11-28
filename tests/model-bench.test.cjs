@@ -29,6 +29,19 @@ test('display meshes use bounded coordinates and valid triangle indexes', t => {
   }
 });
 
+test('baked Gazebo poses contain articulated limb motion and rotor hubs', t => {
+  const { BenchMeshes } = load(t);
+  const { frames, parts, hubs } = BenchMeshes.robot;
+  assert.equal(hubs.length, 4);
+  assert.ok(parts.every(part => frames[part.node]?.length === 101));
+  assert.ok(frames.flat().every(frame => frame.length === 12 && frame.every(Number.isFinite)));
+  for (const group of [2, 3, 4, 5]) {
+    const limb = parts.filter(part => part.group === group);
+    assert.ok(limb.some(part => part.rotor === group - 2));
+    assert.ok(limb.some(({ node }) => JSON.stringify(frames[node][40]) !== JSON.stringify(frames[node][55])));
+  }
+});
+
 test('viewer draws on demand, rotates by keyboard, separates the assembly and resets', t => {
   const window = load(t);
   const { document } = window;

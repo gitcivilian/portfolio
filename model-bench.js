@@ -8,7 +8,7 @@
   const explode = document.getElementById('bench-explode');
   const parts = document.getElementById('bench-parts');
   const description = document.getElementById('bench-description');
-  const meshSource = new URL('bench-meshes.js?v=3', document.currentScript?.src || document.baseURI).href;
+  const meshSource = new URL('bench-meshes.js?v=4', document.currentScript?.src || document.baseURI).href;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const assembledDescription = description.textContent;
   const view = [-.56, .32];
@@ -21,11 +21,18 @@
     ['Rear right', 'The rear pair uses the same jointed links and rotor hinges as the front.']
   ];
   let context, mesh, yaw, pitch, drag, frame, transition, fits;
+  let flight, animationFrames, hubs, inView = true;
   let spread = 0, expanded = false, active = -1, projected = [];
 
   function draw(timestamp) {
     frame = null;
     if (!mesh || canvas.hidden) return;
+    if (flight && inView && !document.hidden && flight.advance(timestamp)) paint();
+    const { pose, lift, x: drift, rotor, nod } = flight?.state || { pose: 20, lift: 0, x: 0, rotor: 0, nod: 0 };
+    const sample = pose * 5;
+    const lo = Math.floor(sample), mix = sample - lo;
+    const matrices = lo === 100 ? null : animationFrames?.map(node =>
+      mix ? node[lo].map((value, i) => value + (node[lo + 1][i] - value) * mix) : node[lo]);
     if (transition) {
       const t = reduced?.matches ? 1 : Math.min(1, Math.max(0, (timestamp - transition.start) / 420));
       spread = transition.from + (transition.to - transition.from) * (t * t * (3 - 2 * t));
@@ -38,14 +45,43 @@
     const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     context.clearRect(0, 0, w, h);
-    const radius = Math.min(w * .84, h * 1.13) / (2 * (fits[0] + (fits[1] - fits[0]) * spread));
+    const radius = Math.min(w * .84, h * 1.13) / (2 * (fits[0] + (fits[1] - fits[0]) * spread + lift * .33 + Math.abs(drift) * .26));
+    if ((pose !== 20 || lift || rotor) && context.ellipse) {
+      const fade = Math.max(.2, .54 - lift / 650);
+      context.fillStyle = `rgba(9, 21, 18, ${fade})`;
+      context.beginPath();
+      context.ellipse(w / 2 + drift * radius, h * .84, radius * (135 + lift * .21), h * .022, 0, 0, Math.PI * 2);
+      context.fill();
+    }
     const [cy, sy, cx, sx] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
     const faces = [];
-    mesh.forEach(({ v, f, palette, offset, group }) => {
+    mesh.forEach(({ v, f, palette, offset, group, node, head, rotor: station }) => {
       const points = [];
       const dim = Number(active !== -1 && group !== active);
+      const m = matrices?.[node];
+      const hub = rotor && hubs?.[station];
+      const spinCos = hub ? Math.cos(rotor) : 1;
+      const spinSin = hub ? Math.sin(rotor) * (station === 0 || station === 3 ? 1 : -1) : 0;
+      const nodCos = head && nod ? Math.cos(nod) : 1, nodSin = head && nod ? Math.sin(nod) : 0;
       for (let i = 0; i < v.length; i += 3) {
-        const x = v[i] + spread * offset[0], y = v[i + 1] + spread * offset[1], z = v[i + 2] + spread * offset[2];
+        let x = v[i], y = v[i + 1], z = v[i + 2];
+        if (hub) {
+          const a = x - hub[0], b = z - hub[2];
+          x = hub[0] + a * spinCos + b * spinSin;
+          z = hub[2] + b * spinCos - a * spinSin;
+        }
+        if (nodSin) {
+          const a = y - head[1], b = z - head[2];
+          y = head[1] + a * nodCos - b * nodSin;
+          z = head[2] + a * nodSin + b * nodCos;
+        }
+        if (m) {
+          const px = m[0] * x + m[1] * y + m[2] * z + m[3];
+          const py = m[4] * x + m[5] * y + m[6] * z + m[7];
+          z = m[8] * x + m[9] * y + m[10] * z + m[11];
+          x = px; y = py;
+        }
+        x += spread * offset[0]; y += spread * offset[1]; z += spread * offset[2];
         const a = x * cy + z * sy, b = z * cy - x * sy;
         points.push([a, y * cx - b * sx, y * sx + b * cx]);
       }
@@ -64,7 +100,7 @@
     context.lineWidth = .66 * dpr;
     context.lineJoin = 'round';
     projected = [];
-    const toScreen = point => [w / 2 + point[0] * radius, h / 2 - point[1] * radius];
+    const toScreen = point => [w / 2 + (point[0] + drift) * radius, h / 2 - (point[1] + lift) * radius];
     for (const { a, b, c, group, fill } of faces) {
       const sa = toScreen(a), sb = toScreen(b), sc = toScreen(c);
       if (expanded && !transition) projected.push({ triangle: [sa, sb, sc], group });
@@ -100,8 +136,10 @@
   function resetView() { [yaw, pitch] = view; setExpanded(false); }
 
   function ready() {
-    const geometry = window.BenchMeshes?.robot?.parts;
+    const { parts: geometry, frames, hubs: rotorHubs } = window.BenchMeshes?.robot || {};
     if (!geometry?.length || !context) return;
+    animationFrames = frames;
+    hubs = rotorHubs;
     mesh = geometry.map(part => ({ ...part, palette: [1, .48].map(factor =>
       Array.from({ length: 32 }, (_, i) => `rgb(${part.color.map(n => Math.round(n * factor * (.45 + .55 * i / 31))).join(' ')})`)) }));
     fits = [0, 1].map(amount => mesh.reduce((max, { v, offset }) => {
@@ -122,6 +160,14 @@
     poster.hidden = true;
     reset.hidden = explode.hidden = false;
     resetView();
+    if (animationFrames?.length && window.BenchFlight) {
+      flight = window.BenchFlight({ paint, assemble: () => setExpanded(false), reduced });
+      if (window.IntersectionObserver) new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) paint();
+      }, { rootMargin: '80px' }).observe(canvas);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+    }
     if (window.ResizeObserver) new ResizeObserver(paint).observe(canvas);
     else window.addEventListener('resize', paint);
   }
@@ -142,7 +188,7 @@
     paint();
   };
   reset.addEventListener('click', resetView);
-  explode.addEventListener('click', () => setExpanded(!expanded));
+  explode.addEventListener('click', () => { if (!expanded) flight?.reset(); setExpanded(!expanded); });
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0 || drag || !mesh) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false };

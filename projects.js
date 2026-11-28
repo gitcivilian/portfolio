@@ -57,15 +57,6 @@
       status: 'RTL experiment. A statistical detector with simulation assets, rather than a fabricated chip or trained neural network.'
     },
     {
-      id: 7, title: 'The Smart Adaptive Cabin', category: 'TEAM SILICON / SYSTEM DESIGN', tags: ['hardware', 'product'], stage: 'Team proposal',
-      summary: 'A modular transport-cabin proposal for protecting fragile cargo from a rough journey.',
-      question: 'Can the cargo have a calmer journey than the vehicle around it?',
-      description: 'A proposal for protecting sensitive cargo from bumps, orientation changes, and fluctuating temperature or humidity. We explored a modular cabin for medical supplies and other fragile shipments.',
-      role: 'I led Team Silicon for the proposal. The system concept combines inertial sensing, stabilization, environmental monitoring, and IoT reporting, with dead reckoning considered for GPS interruptions.',
-      tech: 'Proposed accelerometers and gyroscopes, active stabilization, environmental sensors, connected monitoring, and dead reckoning.',
-      status: 'Team engineering proposal. The transport scenario describes intended behavior, rather than a tested deployment.'
-    },
-    {
       id: 8, title: 'H2 perception & control', category: 'HUMANOID ROBOTICS / SIMULATION', tags: ['ai', 'robotics'], stage: 'Simulation exploration',
       summary: 'Connecting stereo views, IMU readings, foot contacts, and a ball-approach behavior.',
       question: 'How does what a robot sees become something it does?',
@@ -185,7 +176,7 @@
   ];
 
   const labels = { ai: 'AI & models', hardware: 'Electronics & IoT', robotics: 'Robotics', product: 'Products & tools' };
-  const featuredIds = [5, 6, 4, 7, 1];
+  const featuredIds = [5, 6, 4, 1];
 
   function normalize(value) {
     return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();

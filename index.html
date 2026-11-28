@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141b17">
+  <link rel="icon" type="image/svg+xml" href="sprout.svg">
+  <meta name="description" content="Explore Dilukshan Subramaniyam’s projects, interactive workshop, and 3D models, from bike-sharing research to robotics and connected products.">
+  <title>Dilukshan Subramaniyam — Portfolio</title>
+  <link rel="canonical" href="https://gitcivilian.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dilukshan Subramaniyam — Portfolio">
+  <meta property="og:description" content="Explore my projects, interactive workshop, and 3D models.">
+  <meta property="og:url" content="https://gitcivilian.github.io/portfolio/">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="daylight.css">
+  <link rel="stylesheet" href="ambient-worlds.css">
+  <link rel="stylesheet" href="story-depth.css">
+  <link rel="stylesheet" href="story-axis.css?v=7">
+  <link rel="stylesheet" href="workshop-night.css">
+  <link rel="stylesheet" href="portfolio-editorial.css?v=3">
+  <link rel="stylesheet" href="model-bench.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <script src="projects.js" defer></script>
+  <script src="workshop-scene.js?v=2" defer></script>
+  <script src="workshop-motion.js?v=3" defer></script>
+  <script src="ambient-worlds.js" defer></script>
+  <script src="story-depth.js" defer></script>
+  <script src="script.js?v=5" defer></script>
+  <script src="story-axis.js?v=10" defer></script>
+  <script src="model-bench.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#home" aria-label="Dilukshan home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m16 3 8 0 2 6 6 3 6-1 2 8-5 4-2 6 2 6-7 4-5-4-6-1-5 3-6-6 3-6-1-6-5-4 4-7 6 1Z"/><path d="M20 29V16m0 7c-8 1-11-5-10-10 7 0 11 3 10 10Zm0-5c0-8 5-11 11-10 0 7-4 11-11 10Z"/></svg><span><strong data-name>DILUKSHAN</strong><small>SUBRAMANIYAM</small></span></a>
+    <nav aria-label="My story"><a href="#home">How I think</a><a href="#work">What I build</a><a href="#about">What I’m learning</a><a href="#contact">What’s next ↗</a></nav>
+  </header>
+  <div class="story-depth" aria-hidden="true">
+    <svg width="0" height="0" class="depth-definitions" focusable="false"><defs><symbol id="depth-rib" viewBox="0 0 1000 700" preserveAspectRatio="none">
+      <path d="M28 688V165L167 26H833L972 165V688h-17V172L827 44H173L45 172V688Z" fill="currentColor" opacity=".16"/>
+      <path d="M28 688V165L167 26H833L972 165V688M60 688V179L182 57H818L940 179V688" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <path d="M28 242h17m-17 111h17m-17 111h17m-17 111h17m910-333h17m-17 111h17m-17 111h17m-17 111h17M215 26v18m570-18v18" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M12 644v-35l16-16m960 51v-35l-16-16M167 26l-12-12h-34m712 12 12-12h34" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+      <circle cx="36" cy="166" r="4" fill="currentColor"/><circle cx="964" cy="166" r="4" fill="currentColor"/>
+    </symbol></defs></svg>
+    <div class="depth-horizon"></div>
+    <div class="depth-camera">
+      <svg class="depth-frame" viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false"><use href="#depth-rib"/></svg>
+      <svg class="depth-frame" viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false"><use href="#depth-rib"/></svg>
+      <svg class="depth-frame" viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false"><use href="#depth-rib"/></svg>
+    </div>
+  </div>
+  <main id="main">
+    <div class="axis-run axis-opening wrap" id="home" data-axis="opening">
+      <div class="axis-window"><div class="axis-rail">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>Dilukshan</span> <em>Subramaniyam</em></h1>
+        <div class="intro-plate"><p class="hero-deck">I like getting the whole thing to work.</p><p class="intro" data-role>I study Electronics &amp; Computer Science at the University of Kelaniya. I founded Smartan Innovations, where I design how the hardware and software in our products work together.</p></div>
+        <div class="hero-actions"><a href="#featured-projects" class="pill-link">Explore selected work <span aria-hidden="true">↘</span></a><a href="#model-bench" class="text-link">Inspect the 3D models <span aria-hidden="true">↗</span></a></div>
+        <button type="button" class="motion-mode" id="motion-mode" hidden>Enable 3D scrolling</button>
+      </div>
+      <div class="hero-art">
+        <div class="future-airspace" id="future-airspace" data-ambient="airspace" aria-hidden="true"></div>
+        <div class="sky-canopy" id="sky-canopy" data-ambient="sky" aria-hidden="true"></div>
+        <div id="workshop-scene" class="workshop-scene"><img src="builder-mark.svg" alt="A gear, a circuit, and a growing plant — the interactive workshop loads here" width="420" height="360"></div>
+        <p id="workshop-status" class="scene-status visually-hidden" role="status">Explore the moving parts.</p>
+        <div class="workbench-caption" id="workbench-caption" hidden>
+          <p id="workbench-instructions">Turn the wheel, move the sun, and let the arm water the plant.</p>
+          <button type="button" id="workbench-project" aria-haspopup="dialog"><strong id="workbench-name"></strong><span class="workbench-arrow" aria-hidden="true">↗</span></button>
+          <span class="visually-hidden" id="workbench-update" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="work-map" aria-labelledby="map-title">
+      <div class="map-intro"><h2 id="map-title">Understand it.<br><em>Then connect it.</em></h2><p>I start by asking what a device needs to notice and what it should do with that information.</p></div>
+      <div class="map-explorer"><div class="map-controls" role="group" aria-label="Explore how I approach a project"><button type="button" data-map="sense" aria-pressed="true">Notice</button><button type="button" data-map="think" aria-pressed="false">Decide</button><button type="button" data-map="build" aria-pressed="false">Make</button></div><div class="map-panel" id="map-panel" aria-live="polite" aria-atomic="true"><h3 id="map-panel-title">Understand what’s happening.</h3><p id="map-panel-description">A change in a face or a vibration can be the first clue.</p><div id="map-projects" class="map-projects"></div></div></div>
+    </section>
+      </div><span class="axis-cue" aria-hidden="true">Scroll to explore <b>↓ →</b></span></div>
+    </div>
+    <section class="work wrap section-space" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><h2 id="work-title">Selected <em>work.</em></h2></div><p>From a bike you unlock with a phone to a robot that might one day fly.</p></div>
+      <div class="axis-run axis-projects" id="featured-projects" data-axis="projects"><div class="axis-window">
+      <div class="project-grid axis-rail">
+        <button class="project" data-project="5"><div class="project-image project-garden"><div class="image-label">COMPUTER VISION / WORKING BASELINE</div><div class="illustrated-cover" aria-hidden="true"><span>Small steps.<br><em>Better feedback.</em></span><svg viewBox="0 0 300 170"><g stroke="#56734a" stroke-width="1.6" fill="none"><path d="M109 132c-11-7-21-20-26-38-6-27-4-60 10-72 22-22 66-22 85 3 12 18 11 48 5 72-6 23-24 42-39 44-12 1-24-3-35-9Z"/><path d="m89 57 20-11 25 12 23-12 25 14M93 78l16-9 25 11 24-11 23 11m-47-22-1 39 12 5m-29 14 28 9 23-9m-51 0 28-5 23 5M109 46v23l7 47m41-70 1 23 9 47m-58-47 35 56 14-56M89 57l20 12-16 9m89-18-24 9 23 11m-88-2 23 38-7 16m72-52-14 36-12 24" stroke="#96a476"/><path d="M64 38V14h24m115 0h24v24M64 123v24h24m115 0h24v-24"/></g><g fill="#42673f"><circle cx="109" cy="69" r="3"/><circle cx="158" cy="69" r="3"/><circle cx="133" cy="97" r="3"/><circle cx="116" cy="116" r="3"/><circle cx="167" cy="116" r="3"/></g><path d="m45 160 13-8 10 8 9-20 10 20h166" stroke="#a5ae8b" stroke-width="1.5" fill="none"/></svg><small class="cover-caption">PHYSIOAI · FACE & VOICE EXERCISES</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>PhysioAI</h3><p>Rehabilitation exploration · Flutter & vision</p></div><span>01</span></div></button>
+        <button class="project" data-project="6"><div class="project-image project-solar"><div class="image-label">DIGITAL HARDWARE / RTL EXPERIMENT</div><div class="illustrated-cover" aria-hidden="true"><span>A little signal.<br><em>A closer look.</em></span><svg viewBox="0 0 300 170"><g stroke="#526f50" stroke-width="2" fill="none"><rect x="101" y="30" width="98" height="98" rx="4" fill="#536f4f"/><rect x="114" y="43" width="72" height="72" stroke="#dbe3b1"/><path d="M117 12v18m16-18v18m17-18v18m17-18v18m16-18v18M117 128v18m16-18v18m17-18v18m17-18v18m16-18v18M83 46h18M83 63h18M83 79h18M83 95h18M83 112h18m98-66h18m-18 17h18m-18 16h18m-18 16h18m-18 17h18"/><path d="m31 145 15-2 10 3 14-4 8 4 14-5 15 4 12-4 12 4 12-22 12 24 14-3 13 3 14-3 11 2 14-3 12 3 15-2h17" stroke-width="1.5"/></g><path d="m122 80 10-5 10 3 10-23 10 41 10-16h7" stroke="#dde7b1" stroke-width="2" fill="none"/><circle cx="245" cy="45" r="17" stroke="#a9915b"/><path d="M245 37v10m0 4v2" stroke="#a9915b" stroke-width="2"/></svg><small class="cover-caption">12-BIT SAMPLES · 8-SAMPLE WINDOW</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>Anomaly detection, in hardware</h3><p>Verilog · Streaming signals & simulation</p></div><span>02</span></div></button>
+        <button class="project" data-project="4"><div class="project-image project-notes"><div class="image-label">ROBOTICS / VISUAL CONCEPT STUDY</div><div class="illustrated-cover" aria-hidden="true"><span>On the ground.<br><em>Then, what if?</em></span><svg viewBox="0 0 300 170"><g stroke="#526f50" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M129 49h40v50h-40Z" fill="#aab79e"/><rect x="135" y="25" width="28" height="24" rx="5" fill="#dce0cc"/><path d="m136 99-5 37m30-37 5 37m-43 5h19m18 0h19m-50-84-16 24m56-24 15 24" stroke-width="5"/><path d="m131 64-33-13-28-22m91 35 36-13 28-22m-94 55-40 17-29 21m99-38 42 17 29 21" stroke-width="5"/><circle cx="98" cy="51" r="5" fill="#e3e6d4"/><circle cx="197" cy="51" r="5" fill="#e3e6d4"/><circle cx="91" cy="101" r="5" fill="#e3e6d4"/><circle cx="203" cy="101" r="5" fill="#e3e6d4"/><ellipse cx="70" cy="29" rx="23" ry="5"/><ellipse cx="225" cy="29" rx="23" ry="5"/><ellipse cx="62" cy="122" rx="23" ry="5"/><ellipse cx="232" cy="122" rx="23" ry="5"/><path d="m144 37 11 0m-27 10-15-13m58 15 14-13" stroke-width="1"/></g><path d="M65 156h175m-194-47-7-18m217 18 7-18m-34-35 9-9" stroke="#a5ae8b" stroke-width="1" stroke-dasharray="3 4"/></svg><small class="cover-caption">WALKING / FOLDING / FLIGHT STORYBOARD</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>A walking–flying robot study</h3><p>Gazebo · Mechanical packaging & motion</p></div><span>03</span></div></button>
+        <button class="project" data-project="7"><div class="project-image project-cabin"><div class="image-label">TEAM SILICON / ENGINEERING PROPOSAL</div><div class="illustrated-cover" aria-hidden="true"><span>A rough road.<br><em>A calmer cabin.</em></span><svg viewBox="0 0 300 170"><g stroke="#526f50" stroke-width="2" fill="none" stroke-linejoin="round"><path d="m84 44 82-23 56 31-82 28Z" fill="#e4e2ca"/><path d="m84 44 56 36v63l-56-36Z" fill="#9dab8c"/><path d="m140 80 82-28v63l-82 28Z" fill="#c1cbb0"/><path d="m91 64 41 26v40l-41-26Zm60 26 59-21v34l-59 24Z" stroke="#758966"/><path d="m181 91 12-4v9l-12 5Z" fill="#d9b36b"/><path d="M77 122c-16 0-22-13-15-25m163-67c18 2 24 15 17 29" stroke-dasharray="3 4"/><path d="m55 92 7 5 6-7m169-33 5 4 6-6M84 139l-9 10h33m118-25 13 11h-29"/><path d="m30 162 15-6 19 7 18-10 19 9 25-3 20 3 18-7 21 7 18-8 18 8 18-4 19 5 17-7" stroke="#a1a58b" stroke-width="1.5"/></g></svg><small class="cover-caption">STABILITY · SENSING · CONNECTED TRANSPORT</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>The Smart Adaptive Cabin</h3><p>Engineering proposal · Team & system design</p></div><span>04</span></div></button>
+        <button class="project" data-project="1"><div class="project-image project-bike"><div class="image-label">FINAL-YEAR RESEARCH / 2025–2026</div><div class="illustrated-cover" aria-hidden="true"><span>A better way<br>to <em>get there.</em></span><svg viewBox="0 0 320 170"><g stroke="#355740" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="73" cy="114" r="35"/><circle cx="249" cy="114" r="35"/><path d="m73 114 45-70 45 70H73l30-46h120l-60 46m86 0-36-89h-22m-89 12h36m-13 0 7 20"/><circle cx="163" cy="114" r="7"/><path d="m163 114 17 14h13M279 63V35h24v100m-31 0h39"/></g><path d="M38 159h265" stroke="#a78f5f"/><circle cx="291" cy="48" r="4" fill="#72865b"/><path d="M158 22c-2-8 7-13 13-7m-18 4c-2-12 11-20 19-12" stroke="#72865b" stroke-width="1.5"/></svg><small class="cover-caption">ESP32 → MQTT → CLOUD → YOUR PHONE</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>Smart bike-sharing</h3><p>IoT prototype · Architecture & integration</p></div><span>05</span></div></button>
+        <button class="project" data-project="0"><div class="project-image project-care"><div class="image-label">SMARTAN INNOVATIONS / IN DEVELOPMENT</div><div class="illustrated-cover" aria-hidden="true"><span>Care, a little<br><em>simpler.</em></span><svg viewBox="0 0 300 170"><g stroke="#526f50" stroke-width="2" fill="none"><path d="M131 35V8h41v27m-41 91v36h41v-36" fill="#94ad91"/><rect x="110" y="32" width="82" height="102" rx="22" fill="#8ea48a"/><rect x="117" y="39" width="68" height="86" rx="15" fill="#334f3b"/><path d="M194 64h5v17h-5"/><circle cx="207" cy="117" r="17" fill="#dedda9"/><path d="m200 117 5 5 10-11"/></g><g fill="#e9eed5" font-family="Arial,sans-serif" text-anchor="middle"><text x="151" y="59" font-size="8">CareSi</text><text x="151" y="79" font-size="11">Take</text><text x="151" y="93" font-size="11">Medicine</text><text x="151" y="113" font-size="9">10.00 am</text></g><path d="m93 47-12-9m12 33H78m122-24 12-9m-12 33h15" stroke="#95a283" stroke-width="1.5"/></svg><small class="cover-caption">A WEARABLE WITH PEOPLE IN MIND</small></div><span class="project-open" aria-hidden="true">↗</span></div><div class="project-meta"><div><h3>CareSi</h3><p>Dementia care · Wearable & connected app</p></div><span>06</span></div></button>
+      </div>
+      <div class="gallery-controls" role="group" aria-label="Browse selected projects" hidden>
+        <button type="button" data-gallery-step="-1" aria-label="Previous featured project" aria-disabled="true">←</button>
+        <span class="gallery-count" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-gallery-step="1" aria-label="Next featured project">→</button>
+      </div></div></div>
+      <section class="model-bench section-space" id="model-bench" aria-labelledby="bench-title">
+        <div class="bench-intro">
+          <h2 id="bench-title" tabindex="-1">On the <em>bench.</em></h2>
+          <p>Take apart a cargo enclosure or inspect a linkage from my walking–flying robot study.</p>
+        </div>
+        <div class="bench-options" role="group" aria-label="Choose a model" hidden>
+          <button type="button" data-mesh="cairbox" aria-pressed="true">CairBox</button>
+          <button type="button" data-mesh="joint" aria-pressed="false">Robot linkage</button>
+        </div>
+        <figure class="bench-figure">
+          <div class="bench-stage">
+            <img id="bench-poster" src="cairbox-preview.png" alt="Angled view of the CairBox enclosure CAD" width="720" height="420" loading="lazy">
+            <canvas id="bench-canvas" width="720" height="420" tabindex="0" aria-label="CairBox enclosure, interactive 3D model" aria-describedby="bench-hint" hidden></canvas>
+          </div>
+          <figcaption class="bench-caption"><span id="bench-hint">CairBox preview</span><div class="bench-view-actions"><button type="button" id="bench-explode" aria-pressed="false" hidden>Separate parts</button><button type="button" id="bench-reset" hidden>Reset view</button></div></figcaption>
+        </figure>
+        <div class="bench-meta">
+          <div id="bench-info" aria-live="polite"><h3 id="bench-name">CairBox enclosure</h3><p id="bench-description">Selected layers from the cargo-enclosure CAD, shown as a simplified preview.</p></div>
+          <div id="bench-parts" class="bench-parts" role="group" aria-label="Highlight a component" hidden></div>
+          <button type="button" class="bench-project text-link" id="bench-project" aria-haspopup="dialog" hidden>Read about the project ↗</button>
+        </div>
+      </section>
+      <section class="archive section-space" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading"><div><h2 id="archive-title">Project <em>archive.</em></h2></div><p>Smaller builds, experiments, and ideas I’m still working through.</p></div>
+        <div class="archive-tools"><div class="filter-buttons" role="group" aria-label="Filter the project archive"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI</button><button type="button" data-filter="hardware" aria-pressed="false">Electronics</button><button type="button" data-filter="robotics" aria-pressed="false">Robots</button><button type="button" data-filter="product" aria-pressed="false">Products</button></div><label class="archive-search" for="project-search"><span>Find a project</span><input type="search" id="project-search" placeholder="Name, idea, or technology…" autocomplete="off"></label></div>
+        <p class="archive-count" id="archive-count" role="status" aria-live="polite"></p><div id="archive-list" class="archive-list"></div>
+        <div id="archive-empty" class="archive-empty" hidden><h3>No projects match that combination.</h3><p>Try another term, or look through the whole collection.</p><button type="button" id="reset-filters">Reset search & filters</button></div>
+        <button type="button" id="archive-expand" class="archive-expand" aria-expanded="false" aria-controls="archive-list">Show the full archive <span>↓</span></button>
+        <noscript><p>More work includes HopperBot, the WhatsApp assistant, H2 robotics, Wincy, WincyRobo, Watch SLM, CairBox, WehiSteth, Intrevistant, Xvorbit, Smart Track, HeyDoc, Skyloon CAD, Seeker, hand tracking, sound-direction experiments, and OpenWorm exploration. Enable JavaScript to search the archive and open their details.</p></noscript>
+      </section>
+      <a class="chapter-link" href="#about"><span>There’s more to the work than the technology.</span><strong>Next: what I’m learning <span aria-hidden="true">↗</span></strong></a>
+    </section>
+    <section class="about section-space" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-visual"><img src="builder-mark.svg" alt="A plant growing through a gear and a circuit" width="420" height="360" loading="lazy"></div>
+        <div class="about-copy">
+          <h2 id="about-title">Building <em>with people.</em></h2>
+          <p class="bio" data-bio>Independent projects let me work through a system on my own. Building with other people has taught me another side of it: coordinating the work, communicating decisions, and getting the different parts to fit.</p>
+          <p class="about-secondary">I founded <a href="https://smartaninnovations.com" target="_blank" rel="noopener noreferrer">Smartan Innovations ↗</a> to develop connected products with a team. As system architect, I work across the hardware, software, and cloud connections behind those ideas.</p>
+          <p class="about-secondary">At university, I’ve chaired our IEEE IES chapter, led the entrepreneurship club, and captained the Wushu team. Those experiences keep reminding me that a useful idea needs people who can move it forward together.</p>
+          <p class="future-intent"><span>The longer view</span>I want to build intelligent devices that work outside the lab: useful care systems, robots that understand their surroundings, and connected infrastructure. My interests in energy, space, and marine systems are part of that longer direction.</p>
+          <details class="personal-note"><summary>Where my curiosity goes next <span aria-hidden="true">+</span></summary><p>I’m interested in drones, space and marine systems, advanced energy, and bio-inspired intelligence. Seeker and the OpenWorm exploration in my archive are early directions I’m learning about alongside the practical builds.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="roots wrap section-space" id="journey" aria-labelledby="roots-title">
+       <div class="section-heading"><div><h2 id="roots-title">Along <em>the way.</em></h2></div></div>
+      <div class="roots-grid">
+        <div class="tool-panel"><h3>A few steps in the journey</h3><ul class="milestones">
+          <li><span>2022–2023</span><div>IT intern · Kelun LifeSciences<small>Departmental IT support and a React-based management system.</small></div></li>
+          <li><span>2023–2027</span><div>Electronics & Computer Science<small>University of Kelaniya · BSc (Hons), expected graduation July 2027.</small></div></li>
+          <li><span>2024–2025</span><div>Captain · University Wushu team<small>National Chaquan second place in 2025.</small></div></li>
+          <li><span>2025–NOW</span><div>IEEE IES chapter chair & entrepreneurship club president<small>Organizing people and projects alongside the technical work.</small></div></li>
+          <li><span>ONGOING</span><div>Founder & system architect · Smartan Innovations<small>Developing original AI and IoT product ideas with a team.</small></div></li>
+        </ul></div>
+      </div>
+      <a class="chapter-link" href="#contact"><span>That’s a little of my background. I’d like to hear yours.</span><strong>Next: a conversation <span aria-hidden="true">↗</span></strong></a>
+    </section>
+    <section class="contact wrap section-space" id="contact" aria-labelledby="contact-title" data-topic="project">
+      <div class="contact-layout">
+        <div class="contact-intro"><h2 id="contact-title">GOOD THINGS<br>START WITH<br><em>A HELLO.</em></h2><p>A half-formed idea, a tricky problem, or a team making something useful. You don’t need a polished pitch to get in touch.</p><div class="connection-drawing" aria-hidden="true"><svg viewBox="0 0 440 120"><path d="M0 78h86c28 0 32-38 66-38h110c36 0 30 43 70 43h108" stroke="#b2c29a" stroke-width="5" fill="none"/><path class="contact-wire" d="M0 78h86c28 0 32-38 66-38h110c36 0 30 43 70 43h108" stroke="#a77c4c" stroke-width="2" fill="none"/><g transform="translate(202 40)"><rect x="-29" y="-21" width="58" height="42" rx="5" fill="#cbd4af" stroke="#8a9c6c" stroke-width="2"/><path d="M-13-21v42M13-21v42" stroke="#9baf7b"/><circle class="contact-indicator" r="9" fill="#749650" stroke="#e8ecd3" stroke-width="3"/><path d="m-25-15 4 4m42 22 4 4" stroke="#8e8252"/></g><circle cx="72" cy="78" r="5" fill="#d7bf8e" stroke="#a38250"/><circle cx="349" cy="83" r="5" fill="#d7bf8e" stroke="#a38250"/><path d="M39 103h79m196-75h76" stroke="#a1b687" stroke-width="1" stroke-dasharray="3 4"/></svg><span id="connection-caption">An idea on your side. A conversation in between.</span></div></div>
+        <div class="contact-terminal"><p class="contact-choice-label" id="contact-choice-label">Where shall we start?</p><div class="contact-topics" role="group" aria-labelledby="contact-choice-label"><button type="button" data-contact-topic="project" aria-pressed="true">A collaboration</button><button type="button" data-contact-topic="ideas" aria-pressed="false">An idea</button><button type="button" data-contact-topic="hello" aria-pressed="false">A hello</button></div><div class="contact-message-preview" aria-live="polite" aria-atomic="true"><h3 id="contact-subject">An idea worth building together</h3><p id="contact-prompt">Tell me what you’re trying to make, where you’re stuck, or what kind of collaboration you have in mind.</p></div><div class="contact-actions"><a class="pill-link" id="contact-link" href="mailto:dilukshan.mailing@gmail.com?subject=An%20idea%20worth%20building%20together">Write to me <span>↗</span></a><button type="button" id="copy-email" class="copy-email">Copy email</button></div><div class="contact-address"><p class="email" id="email-display">dilukshan.mailing@gmail.com</p></div><p id="copy-status" class="copy-status" role="status"></p><p class="contact-delivery-note">Your email app. Your own words.</p></div>
+      </div>
+      <div class="contact-bottomline"><p>Prefer to look around first?</p><div class="social-links"><a href="https://github.com/gitcivilian/" target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a><a href="https://linkedin.com/in/dilukshan" target="_blank" rel="noopener noreferrer">Find me on LinkedIn ↗</a><a href="https://smartaninnovations.com" target="_blank" rel="noopener noreferrer">Smartan Innovations ↗</a></div></div>
+    </section>
+  </main>
+  <div class="page-ending">
+  <footer class="wrap"><a class="brand" href="#home"><span class="footer-sprout">✳</span><span data-name>Dilukshan</span><span>.</span></a><p>Still learning. Still making.</p><a href="#home">Back to the beginning ↑</a></footer>
+  <div class="ocean-landscape" id="ocean-landscape" data-ambient="ocean" aria-hidden="true"></div>
+  </div>
+  <dialog id="project-dialog" aria-labelledby="project-title"><button class="dialog-close" type="button" aria-label="Close project">×</button><h2 id="project-title"></h2><p class="project-question" id="project-question"></p><p id="project-description"></p><div class="project-detail"><h3 id="project-role-title">My involvement</h3><p id="project-role"></p><details id="project-implementation"><summary>How it works</summary><p id="project-tech"></p></details></div><p class="dialog-note" id="project-status"></p>
+    <button class="bench-project text-link" id="project-model" type="button" hidden>Inspect the 3D model ↗</button>
+    <a class="project-external" id="project-external" target="_blank" rel="noopener noreferrer" hidden>Explore the project ↗</a><div class="dialog-navigation"><button type="button" id="project-prev">← Previous project</button><span id="project-position"></span><button type="button" id="project-next">Next project →</button></div>
+  </dialog>
+</body>
+</html>

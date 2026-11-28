@@ -1,0 +1,39 @@
+/* Only scenery moves in the camera. Reading, hit targets and anchors stay in flow. */
+body { isolation: isolate; }
+.story-depth { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.story-depth.is-ready { display: block; }
+.depth-definitions { position: absolute; }
+.depth-horizon, .depth-camera { position: absolute; inset: 0; }
+.depth-horizon {
+  background: radial-gradient(ellipse at var(--depth-focus, 54%) 47%, #faf5e5 8%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, var(--depth-haze, #dbc9a1), transparent 82%);
+  opacity: .72;
+}
+.depth-camera { perspective: 780px; perspective-origin: var(--depth-focus, 54%) 48%; }
+.depth-frame {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 1460px);
+  height: 84%;
+  color: var(--depth-rib-color, #a5794f);
+  opacity: var(--rib-opacity, 0);
+  transform: translateZ(var(--rib-z, -1000px));
+}
+.story-depth.is-ready ~ main .about { background-color: #e2e7d3b8; }
+.future-airspace > svg {
+  transform-origin: 68% 28%;
+  transform: translate(var(--flight-x, 0px), var(--flight-y, 0px)) scale(var(--flight-scale, 1));
+}
+.ocean-landscape > svg {
+  transform-origin: 54% 63%;
+  transform: translateY(var(--dive-y, 0px)) scale(var(--dive-scale, 1));
+}
+@media (max-width: 600px) {
+  .depth-frame { width: 108vw; left: -4vw; }
+  .depth-camera { opacity: .75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-depth.is-ready { display: none; }
+  .future-airspace > svg, .ocean-landscape > svg { transform: none; }
+}

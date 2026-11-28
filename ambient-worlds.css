@@ -1,0 +1,87 @@
+/* The sky belongs to the garden; the shoreline belongs to the page ending. */
+.sky-canopy { height: 105px; overflow: hidden; pointer-events: none; background: linear-gradient(#f0eddf, #f4efce); }
+.sky-canopy:empty { display: none; }
+.sky-canopy>svg { display: block; width: 100%; height: 100%; }
+.sky-layer { pointer-events: none; }
+.sky-layer>svg { width: 760px; height: 105px; overflow: hidden; }
+.ambient-motion { animation-play-state: paused !important; }
+[data-ambient-running="true"] .ambient-motion { animation-play-state: running !important; }
+.future-airspace { position: absolute; inset: -36px -38px -8px 33%; z-index: 3; pointer-events: none; overflow: hidden; }
+.future-airspace>svg { display: block; width: 100%; height: 100%; }
+.future-balloon-near { transform: translate(620px, 178px); animation: near-balloon-drift 43s ease-in-out infinite alternate; animation-delay: -13s; filter: drop-shadow(3px 7px 4px #68764720); }
+.future-balloon-far { transform: translate(279px, 83px); animation: far-balloon-drift 57s ease-in-out infinite alternate; animation-delay: -21s; opacity: .38; }
+.future-orbit-far { transform: translate(525px, 34px); animation: far-observer-drift 69s ease-in-out infinite alternate; opacity: .42; }
+.future-envelope-bob { animation: envelope-breathe 11s ease-in-out infinite alternate; }
+@keyframes near-balloon-drift { from { transform: translate(597px, 158px); } to { transform: translate(654px, 184px); } }
+@keyframes far-balloon-drift { from { transform: translate(252px, 82px); } to { transform: translate(311px, 102px); } }
+@keyframes far-observer-drift { from { transform: translate(526px, 35px) rotate(-2deg); } to { transform: translate(571px, 77px) rotate(3deg); } }
+@keyframes envelope-breathe { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(6px) rotate(1deg); } }
+.ambient-garden-motion { animation-play-state: paused !important; }
+[data-garden-running="true"] .ambient-garden-motion { animation-play-state: running !important; }
+.garden-current { animation: garden-water-flow 9s linear infinite; }
+.garden-ray-turn { animation: ambient-spin 140s linear infinite; }
+.garden-sprig { animation: garden-leaf-sway 10s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes garden-water-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -132; } }
+@keyframes garden-leaf-sway { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg); } }
+.sky-airship-one { transform: translate(420px, 56px); animation: airship-east 84s linear infinite; animation-delay: -44s; }
+.sky-airship-two { transform: translate(1020px, 126px); animation: airship-west 108s linear infinite; animation-delay: -31s; opacity: .68; }
+.sky-balloon-flight { transform: translate(660px, 96px); animation: balloon-passage 122s linear infinite; animation-delay: -57s; opacity: .78; }
+.sky-satellite-orbit { transform: translate(1115px, 61px); animation: satellite-drift 76s ease-in-out infinite alternate; }
+.sky-bob { animation: airship-bob 8s ease-in-out infinite alternate; }.sky-bob-slow { animation: airship-bob 11s ease-in-out infinite alternate; animation-delay: -5s; }
+.sky-propeller { animation: ambient-spin 3s linear infinite; }
+@keyframes airship-east { from { transform: translate(-240px, 57px); } to { transform: translate(1640px, 74px); } }
+@keyframes airship-west { from { transform: translate(1660px, 134px); } to { transform: translate(-220px, 113px); } }
+@keyframes balloon-passage { from { transform: translate(-90px, 114px); } to { transform: translate(1690px, 78px); } }
+@keyframes satellite-drift { from { transform: translate(1115px, 61px) rotate(-3deg); } to { transform: translate(986px, 110px) rotate(5deg); } }
+@keyframes airship-bob { from { transform: translateY(-3px) rotate(-.5deg); } to { transform: translateY(3px) rotate(.5deg); } }
+@keyframes ambient-spin { to { transform: rotate(360deg); } }
+
+.page-ending { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1600 / 660; min-height: 260px; overflow: hidden; background: linear-gradient(#f0eddf, #d5ddbc); margin-top: 30px; }
+.ocean-world { position: relative; padding-top: 64px; margin-top: 0; background: linear-gradient(#f0eddf 0%, #eef0e2 26%, #d5ddbc 100%); overflow: hidden; }
+.ocean-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; padding-top: 0; }
+.ocean-intro h2 { margin-bottom: 0; font-size: 48px; line-height: 1.12; }.ocean-intro>p { color: #657952; font-size: 14px; line-height: 1.9; max-width: 410px; margin-bottom: 3px; }
+.ocean-intro .eyebrow { color: #89925c; font-size: 10px; }
+.ocean-landscape { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 22%, #000); }
+.ocean-landscape>svg { display: block; width: 100%; height: 100%; }
+.ocean-whale-glide { animation: whale-drift 37s ease-in-out infinite alternate; }
+.ocean-whale-tail { animation: whale-tail 6s ease-in-out infinite alternate; }.ocean-whale-fin { animation: whale-fin 7s ease-in-out infinite alternate; animation-delay: -2s; }
+.ocean-turtle-glide { animation: turtle-drift 28s ease-in-out infinite alternate; }
+.ocean-ray-glide { animation: ray-drift 24s ease-in-out infinite alternate; }
+.ocean-school-one { animation: school-drift 26s ease-in-out infinite alternate; }.ocean-school-two { animation: school-return 31s ease-in-out infinite alternate; animation-delay: -11s; }
+.ocean-turbine { animation: ambient-spin 18s linear infinite; }
+.ocean-buoy-bob { animation: buoy-bob 7s ease-in-out infinite alternate; }
+.ocean-rov-hover { animation: rov-hover 14s ease-in-out infinite alternate; }.ocean-rov-propeller { animation: ambient-spin 4s linear infinite; }
+.ocean-kelp { animation: kelp-sway 8s ease-in-out infinite alternate; }.ocean-kelp-delayed { animation: kelp-sway 10s ease-in-out infinite alternate; animation-delay: -4s; }
+.ocean-bubbles { animation: bubble-rise 10s linear infinite; }.ocean-bubbles-slow { animation: bubble-rise 14s linear infinite; animation-delay: -7s; }
+@keyframes whale-drift { from { transform: translate(0, 2px); } to { transform: translate(93px, -13px); } }
+@keyframes whale-tail { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes whale-fin { from { transform: rotate(-3deg); } to { transform: rotate(8deg); } }
+@keyframes turtle-drift { from { transform: translate(-38px, 5px) rotate(-2deg); } to { transform: translate(62px, -15px) rotate(3deg); } }
+@keyframes ray-drift { from { transform: translate(-20px, 8px) rotate(-3deg); } to { transform: translate(58px, -7px) rotate(2deg); } }
+@keyframes school-drift { from { transform: translate(-95px, 3px); } to { transform: translate(195px, -8px); } }
+@keyframes school-return { from { transform: translate(100px, 0); } to { transform: translate(-170px, -12px); } }
+@keyframes buoy-bob { from { transform: translateY(-2px) rotate(-1deg); } to { transform: translateY(3px) rotate(1deg); } }
+@keyframes rov-hover { from { transform: translate(-5px, -4px); } to { transform: translate(11px, 5px); } }
+@keyframes kelp-sway { from { transform: skewX(-2deg) rotate(-1deg); } to { transform: skewX(2deg) rotate(1deg); } }
+@keyframes bubble-rise { 0% { transform: translateY(13px); opacity: 0; } 18% { opacity: .6; } 80% { opacity: .4; } 100% { transform: translateY(-62px); opacity: 0; } }
+.ocean-surface { animation: surface-breath 12s ease-in-out infinite alternate; }
+.ocean-light-rays { animation: ocean-rays-breathe 18s ease-in-out infinite alternate; }
+.ocean-jellyfish { animation: jellyfish-rise 27s ease-in-out infinite alternate; }
+.ocean-jelly-pulse { animation: jellyfish-pulse 7s ease-in-out infinite alternate; }
+@keyframes ocean-rays-breathe { from { opacity: .13; } to { opacity: .21; } }
+@keyframes jellyfish-rise { from { transform: translate(0, 14px); } to { transform: translate(19px, -21px); } }
+@keyframes jellyfish-pulse { from { transform: scale(1, .98); } to { transform: scale(.98, 1.02); } }
+@keyframes surface-breath { from { transform: translateY(-1px); } to { transform: translateY(2px); } }
+
+.ocean-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-block: 22px 35px; }
+.ocean-notes details { border-top: 1px solid #9eaf86; padding-top: 17px; }
+.ocean-notes summary { display: flex; align-items: center; gap: 13px; list-style: none; cursor: pointer; color: #4e6b3c; font: 500 24px var(--heading); }
+.ocean-notes summary::-webkit-details-marker { display: none; }.ocean-note-number { font: 10px var(--mono); color: #899066; }.ocean-note-open { margin-left: auto; font: 19px var(--body); color: #8b8155; }
+.ocean-notes details[open] .ocean-note-open { transform: rotate(45deg); }.ocean-notes p { margin: 15px 0 0; color: #60764d; font-size: 13px; line-height: 1.9; }
+.page-ending>footer { position: relative; z-index: 2; padding-block: 22px 27px; border: 0; background: linear-gradient(#f0eddfed, #f0eddfcc, #f0eddf00); }
+.page-ending>footer p, .page-ending>footer>a:last-child { color: #60734e; }
+@media (max-width: 800px) { .ocean-world { padding-top: 48px; }.ocean-intro { grid-template-columns: 1fr; gap: 17px; }.ocean-intro h2 { font-size: 43px; }.ocean-intro>p { max-width: 550px; }.ocean-landscape { margin-top: 19px; }.ocean-notes { gap: 19px; }.ocean-notes summary { font-size: 21px; gap: 9px; }.ocean-notes p { font-size: 12px; } }
+@media (max-width: 520px) { .ocean-world { padding-top: 38px; }.ocean-intro h2 { font-size: 40px; }.ocean-intro>p { font-size: 14px; }.ocean-landscape { margin-top: 18px; }.ocean-notes { grid-template-columns: 1fr; gap: 20px; padding-block: 15px 28px; }.ocean-notes summary { font-size: 24px; }.ocean-notes p { font-size: 13px; } }
+@media (max-width: 800px) { .future-airspace { inset: -25px -23px 0 34%; } }
+@media (max-width: 520px) { .future-airspace { inset: -20px -16px 0 39%; opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .ambient-motion, .ambient-garden-motion { animation: none !important; }.ocean-note-open { transition: none !important; } }

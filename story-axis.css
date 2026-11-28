@@ -1,0 +1,77 @@
+.axis-cue { display: none; }
+.motion-mode { display: block; width: fit-content; margin-top: 12px; padding: 4px 0; border: 0; border-bottom: 1px solid; background: none; color: #506c39; font-size: 13px; font-weight: 700; }
+.motion-mode[hidden] { display: none; }
+.axis-run.is-flight { height: var(--axis-run); }
+.axis-run.is-flight .axis-window {
+  position: sticky;
+  top: var(--axis-header);
+  height: var(--axis-window);
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 24px;
+  perspective: 1050px;
+}
+.axis-run.is-flight .axis-rail {
+  display: flex;
+  gap: var(--axis-gap);
+  align-items: center;
+  width: 100%;
+  transform: translate3d(var(--axis-x, 0px), var(--axis-y, 0px), var(--axis-dolly, 0px)) rotateZ(var(--axis-bank, 0deg));
+  transform-style: preserve-3d;
+}
+.axis-run.is-flight .axis-rail > * {
+  flex: 0 0 var(--axis-panel);
+  min-width: 0;
+  z-index: var(--panel-layer, 0);
+  transform: translate3d(0, var(--panel-y, 0px), var(--panel-z, 0px)) rotateY(var(--panel-turn, 0deg));
+}
+.axis-opening.is-flight .work-map { padding: 16px clamp(16px, 4vw, 60px); }
+.axis-opening.is-flight .hero { padding: 12px 6px; gap: clamp(22px, 3vw, 44px); }
+.axis-opening.is-flight h1 { font-size: min(calc(var(--axis-panel) * .048), calc(var(--axis-window) * .105), 72px); }
+.axis-opening.is-flight .hero-art { max-width: calc(var(--axis-window) * .93); justify-self: center; }
+.axis-opening.is-flight .hero-footnote { margin-top: 12px; }
+.axis-opening.is-flight.is-compact .hero-footnote { display: none; }
+.axis-opening.is-flight.is-compact .hero-copy .eyebrow, .axis-opening.is-flight.is-compact h1 { margin-bottom: 10px; }
+.axis-opening.is-flight.is-compact .hero-actions { margin-top: 14px; gap: 10px 16px; }
+.axis-opening.is-flight.is-compact .hero-actions .pill-link { padding: 9px 12px; }
+.axis-opening.is-flight.is-compact .intro { line-height: 1.55; }
+.axis-opening.is-flight.is-compact .map-panel { min-height: 0; }
+.axis-projects.is-flight .project { transition: border-color .18s; }
+.axis-projects.is-flight .project-image { height: clamp(150px, 34vh, 285px); }
+.axis-projects.is-flight .illustrated-cover { padding-top: 52px; }
+.axis-projects.is-flight .illustrated-cover svg { max-height: 48%; }
+.axis-projects.is-flight.is-compact .project-image { height: clamp(86px, calc(var(--axis-window) * .35), 205px); }
+.axis-projects.is-flight.is-compact .image-label { inset: 10px 10px auto; }
+.axis-projects.is-flight.is-compact .illustrated-cover { padding: 34px 14px 8px; }
+.axis-projects.is-flight.is-compact .illustrated-cover > span { font-size: clamp(16px, calc(var(--axis-window) * .058), 32px); }
+.axis-projects.is-flight.is-compact .cover-caption { display: none; }
+.axis-projects.is-flight.is-compact .project-meta { padding: 6px 8px; }
+.axis-projects.is-flight.is-compact .project-meta h3 { font-size: clamp(21px, 4.5vw, 28px); }
+.axis-projects.is-flight.is-compact .project-card-details { padding: 4px 8px 6px; gap: 6px; }
+.axis-projects.is-flight.is-compact .project-summary { display: none; }
+.axis-projects.is-flight.is-compact .card-action { width: auto; }
+.axis-run.is-flight .axis-cue {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  inset: auto 12px 8px auto;
+  pointer-events: none;
+  color: #5f6648;
+  background: #f0eddf;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font: 11px/1.5 var(--mono);
+}
+.axis-cue b { color: #985c37; margin-left: 6px; }
+.axis-projects.is-sideways:not(.is-flight) .axis-window { overflow-x: auto; scroll-snap-type: x proximity; padding: 8px 4px 14px; }
+.axis-projects.is-sideways:not(.is-flight) .axis-rail { display: flex; gap: 20px; }
+.axis-projects.is-sideways:not(.is-flight) .project { flex: 0 0 min(82%, 465px); scroll-snap-align: start; }
+
+@media (max-width: 1150px) and (max-height: 750px) {
+  .site-header { min-height: 0; gap: 7px 14px; padding-block: 9px; }
+  .site-header nav { padding-top: 4px; row-gap: 0; }
+  .site-header nav a { padding-block: 6px; }
+  .site-header nav a[aria-current]::after { bottom: 0; }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "dilukshan-personal-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static personal portfolio with a searchable project archive.",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "check": "node --check projects.js && node --check script.js && node --check workshop-scene.js && node --check workshop-motion.js && node --check ambient-worlds.js && node --check story-depth.js && node --check story-axis.js && node --check model-bench.js && node --check bench-meshes.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" fill="none">
+  <defs>
+    <linearGradient id="room" x1="100" y1="0" x2="760" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#6c7050"/><stop offset=".46" stop-color="#384c3a"/><stop offset="1" stop-color="#1d3028"/></linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d19b63"/><stop offset=".18" stop-color="#ab7448"/><stop offset=".47" stop-color="#7c4a30"/><stop offset=".7" stop-color="#b87943"/><stop offset="1" stop-color="#563c2a"/></linearGradient>
+    <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#9ea289"/><stop offset=".24" stop-color="#727c67"/><stop offset=".48" stop-color="#b5b399"/><stop offset=".53" stop-color="#6d7d6a"/><stop offset="1" stop-color="#3a4c3d"/></linearGradient>
+    <linearGradient id="copper" x2="1" y2="0"><stop stop-color="#705337"/><stop offset=".3" stop-color="#cc9a62"/><stop offset=".65" stop-color="#a77346"/><stop offset="1" stop-color="#5d4730"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#c2d18c"/><stop offset=".5" stop-color="#839e5d"/><stop offset="1" stop-color="#3c6947"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#dfcf8c"/><stop offset="1" stop-color="#b3b575"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#c5cb9970" stroke-width=".65"/><path d="M20 0v40M0 20h40" stroke="#aaba8620" stroke-width=".5"/></pattern>
+    <pattern id="solar" width="47" height="49" patternUnits="userSpaceOnUse"><path fill="#2b514b" d="M0 0h47v49H0z"/><rect x="3" y="3" width="41" height="43" rx="3" stroke="#90a998" stroke-width="1"/><path d="M23.5 3v43M3 17h41M3 32h41" stroke="#718f80" stroke-width=".7"/></pattern>
+    <pattern id="holes" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#182c22"/></pattern>
+    <pattern id="grit" width="110" height="97" patternUnits="userSpaceOnUse"><g fill="#35281c" opacity=".23"><path d="m6 9 12-4 11 5-5 7-13-1Zm52 17 8-3 14 2-5 5-15 2Zm-36 36 15-6 5 4-10 5Zm42 17 21-3 7 4-17 3Z"/><circle cx="92" cy="21" r="2"/><circle cx="51" cy="52" r="2"/><circle cx="12" cy="86" r="1.5"/></g><path d="m2 42 22-2m12 1 36-3m17 14 17-1m-54 37 39-2" stroke="#efcfa8" stroke-width=".8" opacity=".2"/></pattern>
+    <g id="bolt"><circle r="7" fill="#24372a" stroke="#b4b292" stroke-width="1"/><circle r="4.5" fill="url(#steel)"/><path d="m-2-2 4 4m-4 0 4-4" stroke="#34452f" stroke-width="1.2"/></g>
+    <g id="gear"><path d="m-13-83 26 0 5 17 14 6 15-8 19 19-8 15 6 14 18 5v26l-18 5-6 14 8 15-19 19-15-8-14 6-5 18h-26l-5-18-14-6-15 8-19-19 8-15-6-14-17-5v-26l17-5 6-14-8-15 19-19 15 8 14-6Z" fill="url(#rust)" stroke="#35402d" stroke-width="3"/><circle r="59" fill="#424d34" stroke="#d29b63" stroke-width="3"/><circle r="42" fill="#2c3d2c" stroke="#788864" stroke-width="7"/><circle r="15" fill="url(#steel)" stroke="#243529" stroke-width="3"/><path d="M0-54v28m0 52v28m-54-54h28m52 0h28" stroke="#a17144" stroke-width="12"/><path d="m-11-76 16 0M63-6v12m-6 49-9 9" stroke="#dcb481" stroke-width="2"/></g>
+    <g id="fern"><path d="M0 0c-9-33 6-72 3-125M1-28c-23-21-48-27-66-23M2-49c21-22 48-32 63-28M3-67c-21-20-40-24-55-21M3-88c18-19 36-24 46-23" stroke="#739155" stroke-width="3"/><path d="m-9-36-9-22-8 8-20-20-2 14-18-6 10 16 18 1 14 7Zm23-22 9-24 8 7 19-20 1 14 18-7-8 17-22 3-13 10Zm-23-17-8-18-8 6-17-17-1 13-13-4 6 13 22 1Zm21-18 7-19 8 5 13-18 3 14 13-5-5 13-20 5Z" fill="url(#leaf)"/></g>
+    <g id="sprig"><path d="M0 0c9-28-2-59 5-94" stroke="#96ad69" stroke-width="3"/><path d="M4-28c-28 2-41-14-39-32 23 0 36 13 39 32Zm1-28c29 2 42-15 42-32-27 1-37 12-42 32Zm0-32C-15-84-27-99-25-112-5-111 4-101 5-88Z" fill="url(#leaf)"/><path d="m4-28-24-22m25-6 29-23m-29-9-20-15" stroke="#d6dba1" stroke-width="1"/></g>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1000v820H0z"/>
+  <path fill="url(#grid)" d="M0 0h1000v820H0z"/>
+  <!-- A greenhouse window behind the machinery lets a softer world through. -->
+  <path d="M120 350V165C120 34 435 34 435 165v185Z" fill="#8a9f6a" opacity=".45" stroke="#b7bd85" stroke-width="2"/>
+  <circle cx="303" cy="179" r="69" fill="url(#sun)" opacity=".9"/>
+  <path d="M303 96v-15m0 182v15M222 177h-15m182 0h15m-153-57-12-12m121 126 12 12m-122-12-12 12m123-126 12-12" stroke="#cbd09a" stroke-width="2" opacity=".5"/>
+  <path d="M120 257c61-46 114-13 149-36 65-41 114 14 166-8v138H120Z" fill="#486e4d" opacity=".75"/>
+  <path d="M120 302c64-30 120 28 181-6 69-38 105-15 134-13v67H120Z" fill="#34583e"/>
+  <path d="M120 350V165C120 34 435 34 435 165v185M277 73v276M120 181h315M120 269h315M186 94v256M363 94v256" stroke="#81916a" stroke-width="8"/>
+  <path d="M277 77v265M122 181h305" stroke="#c7c49a" stroke-width="1"/>
+  <!-- Exposed cable runs and framing; no pristine sealed surfaces. -->
+  <path d="M19 110h49v291h899" stroke="#192c23" stroke-width="19"/>
+  <path d="M19 110h49v291h899" stroke="url(#copper)" stroke-width="12"/>
+  <path d="M65 302h-7v25h20v-25Zm390 94v-7h25v20h-25Z" fill="#83916f" stroke="#243829" stroke-width="2"/>
+  <path d="M70 40h421v-40M697 0v138h297" stroke="#1b2d25" stroke-width="15"/>
+  <path d="M70 40h421v-40M697 0v138h297" stroke="url(#copper)" stroke-width="9"/>
+  <path d="M956 12v771M23 754h956" stroke="#213126" stroke-width="19"/>
+  <path d="M956 12v771M23 754h956" stroke="url(#rust)" stroke-width="12"/>
+  <path d="M956 12v771" stroke="#c0945c" stroke-width="1"/>
+  <g font-family="monospace" font-size="9" fill="#c6c59e" letter-spacing="2"><text x="104" y="28">RECLAIMED ENERGY / EXPERIMENTAL WORKSHOP</text><text x="100" y="383">COPPER BUS / A</text><text x="827" y="128">DC IN</text></g>
+  <!-- Repaired electrical cabinet: analog dial, vent slots, and old paint. -->
+  <rect x="716" y="176" width="197" height="266" rx="6" fill="url(#steel)" stroke="#21362a" stroke-width="5"/>
+  <rect x="723" y="183" width="182" height="251" rx="3" fill="#717956" stroke="#b5b58b"/>
+  <path d="m725 185 35 0-8 10-19 3Zm119 212 26-6 33 10v32h-61l10-10Z" fill="#8b5c35"/>
+  <rect x="723" y="183" width="182" height="251" fill="url(#grit)"/>
+  <rect x="744" y="202" width="135" height="79" rx="3" fill="#2e3e2f" stroke="#c0b98c" stroke-width="2"/>
+  <path d="M760 259a54 54 0 0 1 103 0" fill="#bfc59a" stroke="#1d3328" stroke-width="2"/>
+  <path d="m766 251 5 2m3-21 5 4m11-19 2 6m22-10v7m19-3-2 6m16 9-5 4m12 14-6 3" stroke="#445b3c" stroke-width="2"/>
+  <path d="m813 263 29-28" stroke="#b17b41" stroke-width="3"/><circle cx="813" cy="263" r="5" fill="#5c6746"/>
+  <text x="806" y="245" font-family="monospace" font-size="12" fill="#344b36">V</text>
+  <rect x="741" y="303" width="140" height="22" fill="#aeb285" stroke="#394c34"/><text x="754" y="317" font-family="monospace" font-size="8" fill="#394c34" letter-spacing="1">SOLAR / AUX POWER</text>
+  <path d="M748 350h69m-69 8h69m-69 8h69m-69 8h69m-69 8h69m-69 8h69" stroke="#314a36" stroke-width="3"/>
+  <circle cx="857" cy="366" r="16" fill="#354930" stroke="#b7ba83" stroke-width="2"/><circle cx="857" cy="366" r="9" fill="#b8c87b"/><path d="M857 354v10" stroke="#455b34" stroke-width="2"/>
+  <g><use href="#bolt" x="732" y="192"/><use href="#bolt" x="894" y="192"/><use href="#bolt" x="732" y="424"/><use href="#bolt" x="894" y="424"/></g>
+  <!-- Main articulated arm. The scratched olive housing has copper-rust edges. -->
+  <path d="M485 508 392 307l92-28 95 208Z" fill="#1a2c24" stroke="#1b2c21" stroke-width="8"/>
+  <path d="m475 502-70-181 48-20 91 194Z" fill="url(#rust)" stroke="#394932" stroke-width="3"/>
+  <path d="m463 445-40-118 24-10 60 127Z" fill="#7b8458" stroke="#c5ae73" stroke-width="2"/>
+  <path d="m430 335 20 48m9 24 5 12" stroke="#b9ba84" stroke-width="1.5"/>
+  <path d="m457 305 81 173" stroke="#273c2c" stroke-width="11"/>
+  <path d="m457 305 81 173" stroke="url(#steel)" stroke-width="6"/>
+  <path d="m451 334 63 143" stroke="#adb18b" stroke-width="1.5"/>
+  <circle cx="442" cy="299" r="65" fill="url(#rust)" stroke="#263d2d" stroke-width="5"/>
+  <circle cx="442" cy="299" r="52" fill="#8b8c59" stroke="#cbb27b" stroke-width="2"/>
+  <circle cx="442" cy="299" r="35" fill="#384d34" stroke="#667c50" stroke-width="8"/>
+  <circle cx="442" cy="299" r="15" fill="url(#steel)" stroke="#b8b38b" stroke-width="2"/>
+  <path d="m434 299 16 0m-8-8v16" stroke="#40553a" stroke-width="2"/>
+  <use href="#bolt" x="442" y="255"/><use href="#bolt" x="485" y="299"/><use href="#bolt" x="442" y="343"/><use href="#bolt" x="399" y="299"/>
+  <path d="m402 265 105-96 45 58-97 103Z" fill="url(#rust)" stroke="#273e2b" stroke-width="5"/>
+  <path d="m410 271 97-82 25 32-91 84Z" fill="#909766" stroke="#ceb280" stroke-width="2"/>
+  <path d="m424 269 69-57" stroke="#b8bb82" stroke-width="2"/>
+  <path d="m457 279 81-73" stroke="#283d2d" stroke-width="13"/><path d="m457 279 81-73" stroke="url(#steel)" stroke-width="7"/>
+  <path d="M436 293c-41-43 26-162 72-129" stroke="#1b3228" stroke-width="9"/><path d="M436 293c-41-43 26-162 72-129" stroke="#ad7b48" stroke-width="4"/>
+  <circle cx="527" cy="202" r="36" fill="url(#rust)" stroke="#253e2a" stroke-width="4"/><circle cx="527" cy="202" r="23" fill="#677e51" stroke="#b1af7a" stroke-width="2"/><circle cx="527" cy="202" r="9" fill="url(#steel)"/>
+  <path d="m551 211 41 32-17 31-51-46" fill="#8a925f" stroke="#273e2a" stroke-width="4"/>
+  <path d="m592 245 39 4 12 39-13 7-11-29-21 1m-25-2 11 42 32 14 6-12-22-13-10-34" fill="url(#steel)" stroke="#283e2d" stroke-width="3"/>
+  <path d="m630 289-8 24-12 6" stroke="#bfd097" stroke-width="4"/>
+  <circle cx="518" cy="501" r="66" fill="url(#rust)" stroke="#1e3829" stroke-width="5"/><circle cx="518" cy="501" r="49" fill="#697c4d" stroke="#b6b182" stroke-width="3"/><circle cx="518" cy="501" r="29" fill="url(#steel)" stroke="#304c32" stroke-width="7"/><circle cx="518" cy="501" r="10" fill="#293d2d"/>
+  <path d="M481 549h75l13 109h-110Z" fill="url(#steel)" stroke="#273d2c" stroke-width="4"/><path d="m493 560-7 80h57l-4-80Z" fill="#728158" stroke="#a7ad7a" stroke-width="2"/>
+  <rect x="447" y="645" width="138" height="29" rx="5" fill="url(#rust)" stroke="#2c412d" stroke-width="3"/>
+  <use href="#bolt" x="464" y="660"/><use href="#bolt" x="569" y="660"/>
+  <path d="M506 346c75 38 37 98 19 129" stroke="#213c2d" stroke-width="12"/><path d="M506 346c75 38 37 98 19 129" stroke="#bc9458" stroke-width="5"/>
+  <path d="M519 536c49 30 80 52 79 113" stroke="#243e2e" stroke-width="12"/><path d="M519 536c49 30 80 52 79 113" stroke="#af7844" stroke-width="6"/>
+  <!-- The arm tends one tiny plant: machinery and nature share the same bench. -->
+  <path d="M631 383c5-24-2-48 1-74" stroke="#b3c17a" stroke-width="3"/>
+  <path d="M632 351c-31 0-38-15-35-30 24 2 32 13 35 30Zm0-16c30 5 46-9 48-27-27 0-41 12-48 27Z" fill="url(#leaf)" stroke="#9bb577"/>
+  <path d="m632 351-25-22m25 6 36-19" stroke="#d5dda0" stroke-width="1"/>
+  <path d="m602 385 65-2-9 46h-47Z" fill="url(#rust)" stroke="#2e442e" stroke-width="3"/><ellipse cx="634" cy="384" rx="32" ry="8" fill="#4c4930" stroke="#b98751" stroke-width="2"/><path d="M634 382v-10" stroke="#b3c17a" stroke-width="3"/>
+  <path d="M599 436h80l-6 15h-78Z" fill="url(#steel)" stroke="#2a442e" stroke-width="2"/><path d="M628 451v184m31-184v184" stroke="#7d8657" stroke-width="7"/>
+  <path d="m606 371-28-12m98-35 28-10" stroke="#bfca9a" stroke-width="1" stroke-dasharray="3 4"/>
+  <!-- Solar panels and a visible connection back to the cabinet. -->
+  <path d="m69 493 236-52 118 132-241 60Z" fill="#879579" stroke="#20382c" stroke-width="6"/>
+  <path d="m80 496 220-46 110 120-224 52Z" fill="url(#solar)" stroke="#b1bca2" stroke-width="3"/>
+  <path d="m83 516 299-34m-280 79 308-34m-292 80 265-37" stroke="#bdc8ae" stroke-width="1" opacity=".3"/>
+  <path d="m183 632 4 60m176-104 19 87" stroke="url(#steel)" stroke-width="8"/>
+  <path d="M204 625c21 71 473 58 521 42 57-20 126-80 121-243" stroke="#192d24" stroke-width="11"/>
+  <path d="M204 625c21 71 473 58 521 42 57-20 126-80 121-243" stroke="#ae8151" stroke-width="5"/>
+  <!-- Circuit board with copper traces, resistors, and a mounted processor. -->
+  <path d="m747 489 168 25-17 178-179-22Z" fill="#3e664b" stroke="#233e2b" stroke-width="5"/>
+  <path d="m757 501 145 22-16 157-155-18Z" fill="#31593f" stroke="#859b62" stroke-width="1.5"/>
+  <g stroke="#c2a360" stroke-width="2"><path d="m756 520 40 5 14 20 48 6m-106-17 38 6 9 19 54 7m-61 4-21-4-5 19-30-5m51 4-8 17-52-6m103-10 32 7-6 56m-33-49 18 5-6 47m-22-35-40-4-14 14-22-2m76-1-28-3-9 18-25-3"/><circle cx="755" cy="520" r="3"/><circle cx="752" cy="534" r="3"/><circle cx="888" cy="646" r="3"/><circle cx="876" cy="644" r="3"/><circle cx="744" cy="642" r="3"/></g>
+  <path d="m791 555 57 8-6 60-60-8Z" fill="#243c2c" stroke="#b2b48a" stroke-width="2"/>
+  <path d="m800 568 33 4-3 33-34-4Z" fill="#465d3a" stroke="#929e64"/>
+  <g stroke="#acb087" stroke-width="3"><path d="m795 550 1-8m10 10 1-9m11 10 1-8m10 10 1-9m9 10 1-8m-50 78-1 9m10-8-1 10m10-8-1 9m10-8-1 9m10-7-1 9m-53-54-10-1m10 11-10-1m9 12-10-1m9 11-9-1m68-24 10 1m-11 11 10 1m-11 10 10 1m-11 10 10 1"/></g>
+  <path d="m770 509-1 23m106 2-2 27" stroke="#c5c29a" stroke-width="8"/><path d="m770 513-1 4m0 6-1 4m107 12-1 4m0 8-1 4" stroke="#6c6436" stroke-width="3"/>
+  <circle cx="762" cy="644" r="8" fill="#a3bd77" stroke="#d3d59b" stroke-width="2"/>
+  <use href="#bolt" x="750" y="503"/><use href="#bolt" x="901" y="525"/><use href="#bolt" x="885" y="675"/><use href="#bolt" x="734" y="656"/>
+  <text x="790" y="656" transform="rotate(8 790 656)" font-family="monospace" font-size="7" fill="#c3c69a">CTRL / REV. B</text>
+  <!-- Workbench surface and piles of reclaimed mechanisms. -->
+  <path d="m19 683 958-5-16 79H37Z" fill="url(#steel)" stroke="#20372b" stroke-width="4"/>
+  <path d="m20 713 958-5-13 50H31Z" fill="url(#rust)" stroke="#20372b" stroke-width="3"/>
+  <path d="m20 713 958-5-13 50H31Z" fill="url(#grit)"/>
+  <path d="M58 728h196m17-1h238m32-1h116m39 0h109" stroke="#c69e6b" stroke-width="1"/>
+  <use href="#gear" transform="translate(128 666) scale(.75) rotate(9)"/>
+  <use href="#gear" transform="translate(290 704) scale(.48) rotate(-13)"/>
+  <path d="m334 684 45-12 25 15-47 15Z" fill="#5d7350" stroke="#a7ac79" stroke-width="2"/><path d="m351 688 23-7m-14 13 21-8" stroke="#bec596"/>
+  <rect x="681" y="723" width="206" height="25" fill="#acb18a" stroke="#425b38"/><text x="696" y="739" font-family="monospace" font-size="10" fill="#385038" letter-spacing="1">REPAIR. REWIRE. REGROW.</text>
+  <use href="#bolt" x="47" y="742"/><use href="#bolt" x="413" y="737"/><use href="#bolt" x="916" y="739"/>
+  <!-- Plants reclaim the boundaries, not just an isolated decorative leaf. -->
+  <path d="M978 28c-46 27-23 79-48 98-43 33 11 57-14 91-30 40-43 45-11 91" stroke="#7f9b5a" stroke-width="4"/>
+  <path d="M948 72c-16-37-42-37-47-25 3 20 27 29 47 25Zm-5 40c34-11 43-31 29-42-15 9-23 26-29 42Zm-15 61c-29-18-45-13-48 1 16 15 31 14 48-1Zm-3 49c31-10 44-4 42 12-24 9-34 0-42-12Zm-24 52c-22-22-45-18-47-2 17 15 32 15 47 2Z" fill="url(#leaf)"/>
+  <use href="#fern" transform="translate(52 507) scale(1.28)"/><use href="#sprig" transform="translate(90 483) scale(1.02)"/>
+  <path d="M0 790c26-56 39-46 58-39 15-57 55-35 61-18 33-39 50-14 59 13 50-18 74 22 77 74H0Z" fill="#365939"/>
+  <path d="M1000 699c-29-13-39 19-46 47-24-23-54-5-62 19-42-9-56 13-65 55h173Z" fill="#365939"/>
+  <use href="#fern" transform="translate(70 818) scale(1.38)"/><use href="#sprig" transform="translate(151 818) scale(1.04)"/><use href="#fern" transform="translate(949 824) scale(1.32)"/><use href="#sprig" transform="translate(997 759) scale(1.2)"/>
+  <!-- Technical annotations remain unmistakably drawings, not live readings. -->
+  <g stroke="#c2c69b" stroke-width="1" opacity=".65"><path d="M342 190h50l32 53M663 299h38l21-33M784 480v-24h59M168 431v-23h107M506 592h-65l-16 25"/><circle cx="342" cy="190" r="3"/><circle cx="663" cy="299" r="3"/><circle cx="784" cy="480" r="3"/></g>
+  <g font-family="monospace" font-size="8" fill="#d1d0a6" letter-spacing="1"><text x="285" y="180">ARTICULATED JOINT</text><text x="665" y="292">LIVING SYSTEM</text><text x="735" y="450">CONTROL BOARD</text><text x="172" y="402">RECLAIMED PV CELLS</text><text x="337" y="632">SERVICEABLE PARTS</text><text x="88" y="793">DWG. DS—001 / A FUTURE BUILT BY HAND</text></g>
+  <path fill="url(#grit)" opacity=".15" d="M0 0h1000v820H0z"/>
+</svg>

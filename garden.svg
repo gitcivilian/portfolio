@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#e8ecd6"/><stop offset=".63" stop-color="#dce4c6"/><stop offset="1" stop-color="#b5c293"/></linearGradient>
+    <linearGradient id="glass" x1="190" y1="230" x2="525" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#dae6c4" stop-opacity=".92"/><stop offset="1" stop-color="#81a082" stop-opacity=".65"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#7c985d"/><stop offset="1" stop-color="#3c6247"/></linearGradient>
+    <pattern id="panels" width="42" height="34" patternUnits="userSpaceOnUse"><path fill="#43665c" d="M0 0h42v34H0z"/><path d="M0 0h42v34H0zM21 0v34M0 17h42" stroke="#a4beb0" stroke-width="1"/></pattern>
+    <pattern id="bricks" width="50" height="27" patternUnits="userSpaceOnUse"><path fill="#b8b491" d="M0 0h50v27H0z"/><path d="M0 0h50M0 27h50M25 0v14M0 14h50M9 14v13" stroke="#9e9f7c" stroke-width="1"/></pattern>
+    <pattern id="soil" width="31" height="29" patternUnits="userSpaceOnUse"><path d="m4 8 3 1m14 9 2-2M13 25h2" stroke="#5d7150" stroke-width="1" opacity=".35"/></pattern>
+    <g id="plant"><path d="M0 0c3-34-6-65 5-107" stroke="#456344" stroke-width="3"/><path d="M1-30C-34-29-41-55-39-70-15-68 2-54 1-30ZM1-54C34-47 44-65 46-83 18-87 7-75 1-54ZM3-78C-25-74-34-95-31-111-6-110 3-98 3-78ZM5-98C30-95 38-110 35-129 15-126 7-115 5-98Z" fill="url(#leaf)"/><path d="m1-30-29-30M1-54l33-21M3-78l-24-23M5-98l23-22" stroke="#a4b17c" stroke-width="1"/></g>
+    <g id="fern"><path d="M0 0c-6-28 4-66 0-103M0-28c-25-16-44-21-59-17M0-37c21-20 45-29 62-25M0-59c-15-15-30-22-46-19M0-70c19-17 35-23 47-22" stroke="#587546" stroke-width="3"/><path d="m-10-33-9-22-7 11-18-19-1 13-15-5 8 14 17 1 12 6 13 1ZM9-44l9-21 7 7 14-20 2 14 18-5-7 14-17 1-14 7-12 3ZM-8-66l-5-17-8 6-16-16v13l-13-3 8 11 17 1 17 5ZM9-77l4-16 8 4 12-17 3 12 12-4-5 12-17 3-17 6Z" fill="#658552"/></g>
+    <g id="flower"><path d="M0 0v-72M0-29l-19-16M0-39l16-13" stroke="#526f42" stroke-width="2.5"/><ellipse cx="-12" cy="-39" rx="7" ry="15" transform="rotate(-53 -12 -39)" fill="#759357"/><ellipse cx="11" cy="-47" rx="6" ry="14" transform="rotate(48 11 -47)" fill="#759357"/><g transform="translate(0 -76)"><path d="M0-7C-24-34-30-8-9 0-35 10-14 30 0 9c14 26 34 4 10-9 25-17 3-34-10-7Z" fill="#d8ad5b"/><circle r="7" fill="#695d3c"/></g></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v760H0z"/>
+  <circle cx="491" cy="179" r="83" fill="#e9ca79"/>
+  <circle cx="491" cy="179" r="99" stroke="#c2c99f" stroke-width="1"/>
+  <circle cx="491" cy="179" r="119" stroke="#c2c99f" stroke-width="1"/>
+  <g stroke="#869871" stroke-width="1.3" opacity=".6"><path d="M55 160c28-10 36-9 52-4M589 271c22-11 30-9 45-5M126 212c15-9 23-7 35-4"/><path d="m601 110 9-6 8 3m-523 4 10-6 9 4"/></g>
+  <path d="M0 389c102-48 128-16 220-47 134-46 232 19 328-8 78-22 138-8 172 15v278H0Z" fill="#b7c79d"/>
+  <path d="M0 433c88-50 168 20 257-33 145-86 289 35 463-18v308H0Z" fill="#9fb589"/>
+  <g stroke="#6c8861" stroke-width="2"><path d="M658 405V259M658 312l-32-30M658 340l43-33"/><path d="M658 278c-45 10-67-31-41-49-28-21-5-61 28-53 5-36 56-28 61 3 36-7 48 32 28 51 22 25-1 63-36 51-9 24-30 16-40-3Z" fill="#8aa777" stroke-width="1"/><path d="M82 416V302M82 343l-28-25M82 360l31-33"/><path d="M81 325c-45 12-67-25-43-50-24-21-4-55 23-48 3-31 49-34 56-5 35-3 48 24 26 47 23 23 0 55-26 45-10 24-27 22-36 11Z" fill="#8da97a" stroke-width="1"/></g>
+  <path d="M0 509c134-44 216-47 363-20 143 27 241-25 357-7v278H0Z" fill="#bcc497"/>
+  <path d="M349 521c5 58-23 60-43 86-21 30 80 26 79 69-1 36-48 51-59 84h171c20-53 11-92-24-122-31-26-63-31-57-56 5-22 29-44 5-64Z" fill="#e1d8b8"/>
+  <path d="M383 600c-36 35 83 42 73 80" stroke="#d0c7a7" stroke-width="2"/>
+  <path d="m179 495 150-18 201 29-148 35Z" fill="#7f9570" opacity=".6"/>
+  <!-- The greenhouse: glass, masonry, and deliberately visible construction. -->
+  <path d="m170 357 146-122 201 98v185l-153 53-194-78Z" fill="url(#glass)" stroke="#4b6952" stroke-width="2"/>
+  <path d="m170 357 146-122 48 112-48 105Z" fill="#cedeb6" fill-opacity=".6" stroke="#567459" stroke-width="2"/>
+  <path d="m316 235 201 98-153 14Z" fill="#d5e0ba" stroke="#567459" stroke-width="2"/>
+  <path d="m170 493 194 78 153-53v-27l-154 48-193-74Z" fill="url(#bricks)" stroke="#5d7154" stroke-width="2"/>
+  <!-- Foliage inside the glazing. -->
+  <g opacity=".65"><use href="#plant" transform="translate(221 473) scale(.8)"/><use href="#plant" transform="translate(283 488) scale(1.08)"/><use href="#fern" transform="translate(475 494) scale(.8)"/><use href="#plant" transform="translate(431 510) scale(.65)"/></g>
+  <g stroke="#567459" stroke-width="2"><path d="m170 357 194 72 153-49M170 420l194 77 153-48M218 318l199 71M269 276l198 70M218 376v135M267 394v137M316 411v139M364 347v224M414 342v212M467 337v199M219 317l46 112M269 276l47 112M364 347l-194 10"/><path d="m364 429-48 23v97"/></g>
+  <g stroke="#f1f3dc" stroke-width="4" opacity=".38"><path d="m380 376 23-18m-24 28 26-20m23 68 24-18M187 396l18-13m77 30 20-13M226 357l14-12"/></g>
+  <path d="m330 459 34 13 35-12v100l-35 11-34-14Z" fill="#7d9a77" stroke="#4b6952" stroke-width="2"/>
+  <path d="m341 472 15 6v53l-15-5Zm32 5 16-6v53l-16 5Z" fill="#c0d4a9" stroke="#4b6952"/>
+  <path d="M364 472v99" stroke="#4b6952" stroke-width="2"/><circle cx="356" cy="541" r="2" fill="#e6d18c"/>
+  <path d="m322 561 41 18 45-17-6 11-39 16-40-18Z" fill="#a3a785" stroke="#6d805c"/>
+  <!-- Rooftop solar bank and its timber supports. -->
+  <path d="m468 357 27-83 157 58-27 84Z" fill="#537162" stroke="#3f5e50" stroke-width="3"/>
+  <path d="m477 351 22-66 144 53-23 66Z" fill="url(#panels)" stroke="#b2c5aa" stroke-width="2"/>
+  <path d="m482 365-5 155m134-109-4 105m-130-79 131 48" stroke="#6b7552" stroke-width="6"/>
+  <path d="m477 518-13 8m143-11 13 4" stroke="#4f694d" stroke-width="3"/>
+  <!-- Water barrel and climbing beans. -->
+  <path d="M545 471c0-13 39-13 39 0v57c0 14-39 14-39 0Z" fill="#819e91" stroke="#4f6e5d" stroke-width="2"/>
+  <ellipse cx="564.5" cy="471" rx="19.5" ry="6" fill="#acc0a4" stroke="#4f6e5d" stroke-width="2"/>
+  <path d="M546 493c9 5 29 5 37 0m-37 20c9 5 29 5 37 0m-24 19v11h10" stroke="#4f6e5d" stroke-width="2"/>
+  <path d="M576 449v-32l33-11" stroke="#566f52" stroke-width="3"/>
+  <path d="M138 493V350m-22 142V369m-19 122V395m-11 60 59-21m-53-19 54-18m-30-22 30-11" stroke="#6e8056" stroke-width="2"/>
+  <use href="#plant" transform="translate(121 497) scale(.95)"/><use href="#plant" transform="translate(95 506) scale(.65)"/>
+  <!-- Garden beds, tools, and tiny useful things. -->
+  <path d="m50 551 166-24 73 39-170 35Z" fill="#7b8158" stroke="#58694a" stroke-width="2"/>
+  <path d="m50 551 69 29 170-14v22l-170 35-69-38Z" fill="#a6a575" stroke="#58694a" stroke-width="2"/>
+  <path d="m119 580 170-14v22l-170 35Z" fill="#838c60" stroke="#58694a" stroke-width="2"/>
+  <path d="m50 568 68 29 171-22M120 580v43" stroke="#58694a" stroke-width="1"/>
+  <use href="#fern" transform="translate(111 551) scale(.65)"/><use href="#plant" transform="translate(158 553) scale(.7)"/><use href="#flower" transform="translate(214 552) scale(.9)"/><use href="#flower" transform="translate(236 563) scale(.65)"/>
+  <path d="m448 598 144-57 92 48-146 65Z" fill="#718058" stroke="#526746" stroke-width="2"/>
+  <path d="m448 598 90 56 146-65v28l-146 66-90-57Z" fill="#a7a779" stroke="#526746" stroke-width="2"/>
+  <path d="m538 654 146-65v28l-146 66Z" fill="#849062" stroke="#526746" stroke-width="2"/>
+  <path d="m448 613 90 56 146-66M538 654v29" stroke="#526746"/>
+  <use href="#plant" transform="translate(575 597) scale(1.1)"/><use href="#fern" transform="translate(514 609) scale(.8)"/><use href="#flower" transform="translate(621 590) scale(1.05)"/>
+  <path d="m275 567 12-20 18 11-11 17" stroke="#6c7751" stroke-width="3"/><path d="m283 572 18 6-8 20-21-7Z" fill="#8fa497" stroke="#5b7564" stroke-width="2"/><path d="m272 578-12-5-7 3 17 9m25-4 14 4 8-9" stroke="#5b7564" stroke-width="3"/>
+  <path d="m660 602 16-96" stroke="#8f8860" stroke-width="4"/><path d="m674 509-4-9 2-17m7 17 2-17m3 19 3-17m-17 16 14 3" stroke="#567154" stroke-width="3"/>
+  <path d="m226 633 47-11 31 17-45 14Z" fill="#ceceaa" stroke="#a0aa80"/>
+  <path d="m152 664 46-9 28 16-44 13Z" fill="#ceceaa" stroke="#a0aa80"/>
+  <path d="m474 718 43-10 26 15-44 13Z" fill="#ceceaa" stroke="#a0aa80"/>
+  <!-- Foreground, a loose tangle rather than a perfect lawn. -->
+  <path d="M0 636c21-16 33 3 44-12 19-24 48-3 57 9 22-28 47-8 51 17 41-10 61 23 46 44 37-4 63 37 61 66H0Z" fill="#658453"/>
+  <path d="M720 633c-23-30-54-18-62 7-37-11-53 12-56 33-32-4-52 31-39 51-35-1-49 16-52 36h209Z" fill="#648451"/>
+  <path d="M0 700c31-27 63-11 72 11 28-21 51-8 64 10 48-17 58 27 58 39H0Z" fill="#466e49"/>
+  <path d="M720 706c-36-17-59-2-63 20-29-21-61-4-69 34h132Z" fill="#426b47"/>
+  <use href="#plant" transform="translate(52 744) scale(1.32)"/><use href="#fern" transform="translate(138 754) scale(1.12)"/><use href="#plant" transform="translate(681 755) scale(1.6)"/><use href="#flower" transform="translate(606 746) scale(1.12)"/>
+  <g stroke="#8eaa6d" stroke-width="1.5"><path d="m15 759 4-62m1 29-12-15m12 26 14-15M169 760l15-50m-8 30 19-9m-14-5-9-12M639 760l-15-57m8 31-16-9m11-11 9-17"/></g>
+  <g fill="#b2c18a"><ellipse cx="36" cy="669" rx="5" ry="9" transform="rotate(-35 36 669)"/><ellipse cx="70" cy="699" rx="4" ry="8" transform="rotate(30 70 699)"/><ellipse cx="700" cy="666" rx="5" ry="10" transform="rotate(40 700 666)"/></g>
+  <path fill="url(#soil)" d="M0 490h720v270H0z"/>
+  <g stroke="#3d6047" stroke-width="1.2"><path d="m380 145 10-3 8 5m-275 77 9-4 7 2"/><path d="M409 289c6-8 12-7 17 0-3 6-8 8-12 7-6 0-7-3-5-7Z" fill="#e9c479"/><path d="m416 288 1 7"/></g>
+</svg>

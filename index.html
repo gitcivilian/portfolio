@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141b17">
   <link rel="icon" type="image/svg+xml" href="sprout.svg">
-  <meta name="description" content="Explore Dilukshan Subramaniyam’s projects, interactive workshop, and 3D models, from bike-sharing research to robotics and connected products.">
+  <meta name="description" content="Explore Dilukshan Subramaniyam’s projects, interactive workshop, and walking–flying robot concept in 3D.">
   <title>Dilukshan Subramaniyam — Portfolio</title>
   <link rel="canonical" href="https://gitcivilian.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dilukshan Subramaniyam — Portfolio">
-  <meta property="og:description" content="Explore my projects, interactive workshop, and 3D models.">
+  <meta property="og:description" content="Explore my projects, interactive workshop, and walking–flying robot concept in 3D.">
   <meta property="og:url" content="https://gitcivilian.github.io/portfolio/">
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="daylight.css">
@@ -19,16 +19,16 @@
   <link rel="stylesheet" href="story-axis.css?v=7">
   <link rel="stylesheet" href="workshop-night.css">
   <link rel="stylesheet" href="portfolio-editorial.css?v=3">
-  <link rel="stylesheet" href="model-bench.css?v=2">
+  <link rel="stylesheet" href="model-bench.css?v=3">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
   <script src="projects.js" defer></script>
   <script src="workshop-scene.js?v=2" defer></script>
   <script src="workshop-motion.js?v=3" defer></script>
   <script src="ambient-worlds.js" defer></script>
   <script src="story-depth.js" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
   <script src="story-axis.js?v=10" defer></script>
-  <script src="model-bench.js?v=2" defer></script>
+  <script src="model-bench.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
       <div class="hero-copy">
         <h1 id="hero-title"><span>Dilukshan</span> <em>Subramaniyam</em></h1>
         <div class="intro-plate"><p class="hero-deck">I like getting the whole thing to work.</p><p class="intro" data-role>I study Electronics &amp; Computer Science at the University of Kelaniya. I founded Smartan Innovations, where I design how the hardware and software in our products work together.</p></div>
-        <div class="hero-actions"><a href="#featured-projects" class="pill-link">Explore selected work <span aria-hidden="true">↘</span></a><a href="#model-bench" class="text-link">Inspect the 3D models <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-actions"><a href="#featured-projects" class="pill-link">Explore selected work <span aria-hidden="true">↘</span></a><a href="#model-bench" class="text-link">Explore the robot in 3D <span aria-hidden="true">↗</span></a></div>
         <button type="button" class="motion-mode" id="motion-mode" hidden>Enable 3D scrolling</button>
       </div>
       <div class="hero-art">
@@ -98,23 +98,19 @@
       <section class="model-bench section-space" id="model-bench" aria-labelledby="bench-title">
         <div class="bench-intro">
           <h2 id="bench-title" tabindex="-1">On the <em>bench.</em></h2>
-          <p>Take apart a cargo enclosure or inspect a linkage from my walking–flying robot study.</p>
-        </div>
-        <div class="bench-options" role="group" aria-label="Choose a model" hidden>
-          <button type="button" data-mesh="cairbox" aria-pressed="true">CairBox</button>
-          <button type="button" data-mesh="joint" aria-pressed="false">Robot linkage</button>
+          <p>Orbit the full walking–flying robot and see how its four deployable limbs attach to the frame.</p>
         </div>
         <figure class="bench-figure">
           <div class="bench-stage">
-            <img id="bench-poster" src="cairbox-preview.png" alt="Angled view of the CairBox enclosure CAD" width="720" height="420" loading="lazy">
-            <canvas id="bench-canvas" width="720" height="420" tabindex="0" aria-label="CairBox enclosure, interactive 3D model" aria-describedby="bench-hint" hidden></canvas>
+            <img id="bench-poster" src="robot-preview.png" alt="The full walking–flying robot concept with four rotor arms deployed around a humanoid body" width="720" height="480" loading="lazy">
+            <canvas id="bench-canvas" width="720" height="480" tabindex="0" aria-label="Walking–flying robot, interactive 3D concept model" aria-describedby="bench-hint" hidden></canvas>
           </div>
-          <figcaption class="bench-caption"><span id="bench-hint">CairBox preview</span><div class="bench-view-actions"><button type="button" id="bench-explode" aria-pressed="false" hidden>Separate parts</button><button type="button" id="bench-reset" hidden>Reset view</button></div></figcaption>
+          <figcaption class="bench-caption"><span id="bench-hint">Deployed pose · still view</span><div class="bench-view-actions"><button type="button" id="bench-explode" aria-pressed="false" hidden>Separate parts</button><button type="button" id="bench-reset" hidden>Reset view</button></div></figcaption>
         </figure>
         <div class="bench-meta">
-          <div id="bench-info" aria-live="polite"><h3 id="bench-name">CairBox enclosure</h3><p id="bench-description">Selected layers from the cargo-enclosure CAD, shown as a simplified preview.</p></div>
+          <div id="bench-info" aria-live="polite"><h3 id="bench-name">Walking–flying robot</h3><p id="bench-description">A deployed pose from my Gazebo concept, built around the Unitree G1 digital model. This is a design study, not a flight-tested robot.</p></div>
           <div id="bench-parts" class="bench-parts" role="group" aria-label="Highlight a component" hidden></div>
-          <button type="button" class="bench-project text-link" id="bench-project" aria-haspopup="dialog" hidden>Read about the project ↗</button>
+          <button type="button" class="bench-project text-link" id="bench-project" data-project="4" aria-haspopup="dialog" hidden>Read about the project ↗</button>
         </div>
       </section>
       <section class="archive section-space" id="archive" aria-labelledby="archive-title">

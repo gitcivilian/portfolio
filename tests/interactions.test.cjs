@@ -127,15 +127,19 @@ test('the workshop blooms after the wheel, sunlight and watering are all used', 
   assert.match(document.getElementById('workbench-instructions').textContent, /plant has bloomed/i);
 });
 
-test('project details can send visitors to the matching CAD view', t => {
+test('the robot project and 3D bench link to each other', t => {
   const { dom, document, dialog } = loadSite();
   t.after(() => dom.window.close());
   document.querySelector('.project[data-project="4"]').click();
   assert.equal(document.getElementById('project-model').hidden, false);
   document.getElementById('project-model').click();
   assert.equal(dialog.open, false);
-  assert.equal(document.getElementById('model-bench').dataset.activeMesh, 'joint');
   assert.equal(document.activeElement.id, 'bench-title');
+  document.getElementById('bench-project').click();
+  assert.equal(dialog.open, true);
+  assert.equal(document.getElementById('project-title').textContent, 'Walking, then flying');
+  assert.equal(document.getElementById('project-model').hidden, true);
+  dialog.close();
   document.querySelector('.project[data-project="5"]').click();
   assert.equal(document.getElementById('project-model').hidden, true);
 });

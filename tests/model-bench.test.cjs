@@ -15,20 +15,21 @@ function load(t) {
 
 test('display meshes use bounded coordinates and valid triangle indexes', t => {
   const { BenchMeshes } = load(t);
-  for (const { parts } of Object.values(BenchMeshes)) {
-    assert.ok(parts.length >= 3);
-    for (const { v, f, offset } of parts) {
-      assert.equal(v.length % 3, 0);
-      assert.equal(f.length % 3, 0);
-      assert.ok(f.length > 100 && f.length < 6000);
-      assert.equal(offset.length, 3);
-      assert.ok(v.every(n => Number.isInteger(n) && Math.abs(n) <= 500));
-      assert.ok(f.every(i => Number.isInteger(i) && i >= 0 && i < v.length / 3));
-    }
+  assert.deepEqual(Object.keys(BenchMeshes), ['robot']);
+  const { parts } = BenchMeshes.robot;
+  assert.deepEqual([...new Set(parts.map(part => part.group))], [0, 1, 2, 3, 4, 5]);
+  assert.ok(parts.reduce((sum, part) => sum + part.f.length / 3, 0) < 18000);
+  for (const { v, f, offset } of parts) {
+    assert.equal(v.length % 3, 0);
+    assert.equal(f.length % 3, 0);
+    assert.ok(f.length >= 3);
+    assert.equal(offset.length, 3);
+    assert.ok(v.every(n => Number.isInteger(n) && Math.abs(n) <= 500));
+    assert.ok(f.every(i => Number.isInteger(i) && i >= 0 && i < v.length / 3));
   }
 });
 
-test('viewer draws on demand, rotates by keyboard, resets and switches projects', t => {
+test('viewer draws on demand, rotates by keyboard, separates the assembly and resets', t => {
   const window = load(t);
   const { document } = window;
   const canvas = document.getElementById('bench-canvas');
@@ -55,17 +56,18 @@ test('viewer draws on demand, rotates by keyboard, resets and switches projects'
   assert.notDeepEqual(midway, original);
   assert.notDeepEqual(midway, end);
   assert.equal(explode.getAttribute('aria-pressed'), 'true');
-  const lid = document.querySelector('#bench-parts button:last-child');
-  lid.click();
+  const frame = [...document.querySelectorAll('#bench-parts button')].find(button => button.textContent === 'Backpack frame');
+  frame.click();
   paint();
-  assert.equal(lid.getAttribute('aria-pressed'), 'true');
-  assert.match(document.getElementById('bench-description').textContent, /lid/);
+  assert.equal(frame.getAttribute('aria-pressed'), 'true');
+  assert.match(document.getElementById('bench-description').textContent, /crossbars/);
 
-  document.querySelector('[data-mesh="joint"]').click();
-  assert.notDeepEqual(paint(), original);
+  document.getElementById('bench-reset').click();
+  assert.notDeepEqual(paint(window.performance.now() + 150), original);
+  assert.deepEqual(paint(window.performance.now() + 500), original);
   assert.equal(explode.getAttribute('aria-pressed'), 'false');
-  assert.equal(document.querySelector('[data-mesh="joint"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(document.getElementById('bench-project').dataset.project, '4');
+  assert.equal(frame.getAttribute('aria-pressed'), 'false');
+  assert.match(document.getElementById('bench-description').textContent, /design study/);
   assert.equal(queue.length, 0);
 });
 
@@ -75,7 +77,10 @@ test('a no-canvas browser keeps the still preview and hides controls', t => {
   window.eval(read('model-bench.js'));
   assert.equal(window.document.getElementById('bench-poster').hidden, false);
   assert.equal(window.document.getElementById('bench-canvas').hidden, true);
-  assert.equal(window.document.querySelector('.bench-options').hidden, true);
+  assert.equal(window.document.getElementById('bench-explode').hidden, true);
+  const poster = window.document.getElementById('bench-poster');
+  assert.equal(poster.getAttribute('src'), 'robot-preview.png');
+  assert.ok(fs.statSync(path.join(__dirname, '..', 'robot-preview.png')).size > 0);
 });
 
 test('reduced motion snaps to the exploded pose without running an animation loop', t => {

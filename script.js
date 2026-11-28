@@ -9,8 +9,9 @@
   const projectDialog = element('project-dialog');
   const modelLink = element('project-model');
   const modelBench = element('model-bench');
-  const benchProjects = { 12: 'cairbox', 4: 'joint' };
-  let benchRequest;
+  const benchProject = element('bench-project');
+  const benchProjectId = Number(benchProject.dataset.project);
+  let benchRequest = false;
   let navigationIds = [];
   let currentProjectId = null;
   let lastTrigger = null;
@@ -34,7 +35,7 @@
     element('project-tech').textContent = project.tech;
     element('project-implementation').open = false;
     element('project-status').textContent = project.status;
-    modelLink.hidden = !benchProjects[project.id] || lastTrigger === element('bench-project');
+    modelLink.hidden = project.id !== benchProjectId || lastTrigger === benchProject;
     const external = element('project-external');
     external.hidden = !project.url;
     if (project.url) external.href = project.url;
@@ -85,8 +86,8 @@
   showWorkbenchProject('water');
   element('workshop-scene').addEventListener('workshop:explore', event => showWorkbenchProject(event.detail?.part, true));
   workbenchButton.addEventListener('click', () => openProject(workshopLinks[activePart], workbenchButton, Object.values(workshopLinks)));
-  const benchProject = element('bench-project');
-  benchProject.addEventListener('click', () => openProject(Number(benchProject.dataset.project), benchProject, [12, 4]));
+  benchProject.hidden = false;
+  benchProject.addEventListener('click', () => openProject(benchProjectId, benchProject, [benchProjectId]));
 
   const mapContent = {
     sense: { title: 'What can we pick up?', description: 'A change in a face or a vibration can be the first clue.', ids: [5, 13, 20] },
@@ -172,15 +173,13 @@
   });
   projectDialog.querySelector('.dialog-close').addEventListener('click', () => projectDialog.close());
   modelLink.addEventListener('click', () => {
-    benchRequest = benchProjects[currentProjectId];
+    benchRequest = currentProjectId === benchProjectId;
     if (benchRequest) projectDialog.close();
   });
   projectDialog.addEventListener('close', () => {
     document.body.classList.remove('dialog-open');
     if (benchRequest) {
-      modelBench.dataset.activeMesh = benchRequest;
-      benchRequest = null;
-      modelBench.dispatchEvent(new Event('bench:select'));
+      benchRequest = false;
       modelBench.scrollIntoView({ block: 'start', behavior: 'instant' });
       element('bench-title').focus({ preventScroll: true });
       return;

@@ -2,11 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { projects, featuredIds, labels, filterProjects } = require('../projects.js');
 
-test('the collection has six selected projects and seventeen unique additional entries', () => {
-  assert.equal(projects.length, 23);
-  assert.equal(featuredIds.length, 6);
-  assert.equal(new Set(projects.map(project => project.id)).size, 23);
-  assert.equal(projects.filter(project => !featuredIds.includes(project.id)).length, 17);
+test('the collection has five selected projects and fifteen unique additional entries', () => {
+  assert.equal(projects.length, 20);
+  assert.equal(featuredIds.length, 5);
+  const ids = new Set(projects.map(project => project.id));
+  assert.equal(ids.size, 20);
+  assert.ok(featuredIds.every(id => ids.has(id)));
+  assert.ok([0, 12, 17].every(id => !ids.has(id)));
+  assert.equal(projects.filter(project => !featuredIds.includes(project.id)).length, 15);
   for (const project of projects) {
     for (const field of ['title', 'summary', 'question', 'description', 'role', 'tech', 'stage', 'status']) {
       assert.ok(typeof project[field] === 'string' && project[field].trim(), `${project.title}: ${field}`);

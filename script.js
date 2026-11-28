@@ -92,7 +92,7 @@
   const mapContent = {
     sense: { title: 'What can we pick up?', description: 'A change in a face or a vibration can be the first clue.', ids: [5, 13, 20] },
     think: { title: 'What should it do next?', description: 'I test how small models and assistants make decisions when they’re part of something people can use.', ids: [11, 9, 15] },
-    build: { title: 'How do the pieces fit?', description: 'I bring the moving parts, the code, and the controls together and see how they hold up.', ids: [2, 1, 0] }
+    build: { title: 'How do the pieces fit?', description: 'I bring the moving parts, the code, and the controls together and see how they hold up.', ids: [2, 1, 4] }
   };
   function renderMap(key) {
     const content = mapContent[key];

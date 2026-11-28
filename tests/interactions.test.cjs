@@ -25,11 +25,11 @@ test('archive expands to all additional entries, and the AI filter matches the d
   const site = loadSite();
   t.after(() => site.dom.window.close());
   const { document, window } = site;
-  assert.equal(document.querySelectorAll('.project-card-details').length, 6);
+  assert.equal(document.querySelectorAll('.project-card-details').length, 5);
   assert.equal(document.querySelectorAll('.card-stage, .archive-stage, .archive-domain, .project-tags').length, 0);
   assert.equal(document.querySelectorAll('.archive-row').length, 8);
   document.getElementById('archive-expand').click();
-  assert.equal(document.querySelectorAll('.archive-row').length, 17);
+  assert.equal(document.querySelectorAll('.archive-row').length, 15);
   assert.equal(document.getElementById('archive-expand').getAttribute('aria-expanded'), 'true');
   const filter = document.querySelector('[data-filter="ai"]');
   filter.click();
@@ -75,7 +75,7 @@ test('project navigation clears obsolete external links and closes with focus re
   assert.equal(document.getElementById('project-title').textContent, 'Anomaly detection, in hardware');
   assert.equal(document.getElementById('project-external').hidden, true);
   assert.equal(document.getElementById('project-external').hasAttribute('href'), false);
-  assert.equal(document.getElementById('project-position').textContent, '2 / 6');
+  assert.equal(document.getElementById('project-position').textContent, '2 / 5');
   dialog.querySelector('.dialog-close').click();
   assert.equal(dialog.open, false);
   assert.equal(document.body.classList.contains('dialog-open'), false);

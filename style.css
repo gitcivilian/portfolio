@@ -111,7 +111,7 @@ h1 span:nth-child(2) { color: var(--copper); }
 .project:hover { transform: translateY(-3px); border-color: var(--copper); }
 .project-image { position: relative; height: 285px; width: 100%; overflow: hidden; border: 1px solid #253924; background: #304531; }
 .project-image::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #bdcf9410 1px, transparent 1px), linear-gradient(#bdcf9410 1px, transparent 1px); background-size: 24px 24px; }
-.project-garden { background-color: #304630; }.project-solar { background-color: #443e2d; }.project-notes { background-color: #2e4440; }.project-cabin { background-color: #41432f; }.project-bike { background-color: #2c432e; }.project-care { background-color: #3a4631; }
+.project-garden { background-color: #304630; }.project-solar { background-color: #443e2d; }.project-notes { background-color: #2e4440; }.project-cabin { background-color: #41432f; }.project-bike { background-color: #2c432e; }
 .image-label { position: absolute; top: 16px; left: 20px; right: 20px; z-index: 1; font: 10px/1.6 var(--mono); color: #dfaf80; padding-bottom: 8px; border-bottom: 1px solid #adc28b3b; }
 .illustrated-cover { position: relative; height: 100%; padding: 69px 24px 24px; }
 .illustrated-cover>span { display: block; font: 500 30px/1.05 var(--heading); letter-spacing: .3px; }
